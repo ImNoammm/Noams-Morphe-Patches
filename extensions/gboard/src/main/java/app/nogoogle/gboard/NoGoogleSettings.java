@@ -26,14 +26,21 @@ public final class NoGoogleSettings {
     public static final String REPORT_GMS_MISSING = "report_gms_missing";
     public static final String DISABLE_ONLINE_FEATURES = "disable_online_features";
     public static final String HIDE_STICKER_TAB = "hide_sticker_tab";
+    public static final String HIDE_EMOTICON_TAB = "hide_emoticon_tab";
     // One switch per GIF source ("gif_" + id, see GifBridge.SOURCES), off by default
     public static final String GIF_SOURCE_PREFIX = "gif_";
+    public static final String EMOJI_KITCHEN = "emoji_kitchen"; // gif.EmojiKitchen
     public static final String GIF_KEY_KLIPY = "gif_key_klipy";
     public static final String GIF_KEY_GIPHY = "gif_key_giphy";
     // Keyboard: right-to-left languages change only the letters (KeyboardDirection)
     public static final String KEEP_LTR = "keep_ltr";
     // Keyboard: the bottom row's height (BottomRow): "stock" | percent of Gboard's
     public static final String BOTTOM_ROW_HEIGHT = "bottom_row_height";
+    // Keyboard: options behind Gboard's feature flags (KeyboardExtras)
+    public static final String LANGUAGE_KEY_AT_ONCE = "language_key_at_once";
+    public static final String LANGUAGE_PER_APP = "language_per_app";
+    public static final String LANGUAGE_SWIPE = "language_swipe";
+    public static final String CALCULATOR = "calculator";
     public static final String ALWAYS_INCOGNITO = "always_incognito";
     public static final String INCOGNITO_CLIPBOARD = "incognito_clipboard"; // copied text still kept while it is on
     // Clipboard history (ClipboardHistory): "stock" keeps Gboard's own value
@@ -41,7 +48,9 @@ public final class NoGoogleSettings {
     public static final String CLIPBOARD_RECENT = "clipboard_recent";   // "stock" | recent copies shown
     // Other languages' dictionaries and the handwriting models from Google, through the network helper (Dictionaries)
     public static final String DICTIONARY_DOWNLOADS = "dictionary_downloads";
+    public static final String GRAMMAR_HINT = "grammar_hint"; // still to be shown
     public static final String HANDWRITING_DOWNLOADS = "handwriting_downloads";
+    public static final String THEME_DOWNLOADS = "theme_downloads";
     public static final String VOICE_ENGINE = "voice_engine";          // "whisper" | "google" | "futo" | "stock"
     public static final String VOICE_MODEL = "voice_model";            // "auto" | file name
     public static final String VOICE_THREADS = "voice_threads";
@@ -111,12 +120,23 @@ public final class NoGoogleSettings {
     }
 
     static boolean defaultBool(String key) {
-        // Every blocking / hiding switch and the incognito clipboard default to on, GIF sources,
-        // dictionary and handwriting downloads (network) and always-incognito to off, and the ported
-        // Gboard-patches features as in Gboard-patches.
+        // On, but for the GIF sources and those listed here; the ported Gboard-patches features as in Gboard-patches.
         if (key.startsWith(PortedFeatures.PREF_PREFIX)) return PortedFeatures.defaultOn(key);
-        return !key.startsWith(GIF_SOURCE_PREFIX) && !key.equals(ALWAYS_INCOGNITO) && !key.equals(DICTIONARY_DOWNLOADS)
-                && !key.equals(HANDWRITING_DOWNLOADS);
+        switch (key) {
+            case ALWAYS_INCOGNITO:
+            case DICTIONARY_DOWNLOADS:
+            case HANDWRITING_DOWNLOADS:
+            case THEME_DOWNLOADS:
+            case LANGUAGE_KEY_AT_ONCE:
+            case LANGUAGE_PER_APP:
+            case LANGUAGE_SWIPE:
+            case CALCULATOR:
+            case HIDE_EMOTICON_TAB:
+            case EMOJI_KITCHEN:
+                return false;
+            default:
+                return !key.startsWith(GIF_SOURCE_PREFIX);
+        }
     }
 
     static String defaultStr(String key) {

@@ -29,7 +29,7 @@ public final class HelperApk {
     private static final String TAG = "NoGoogleGif";
     private static final String ASSET = "nogoogle/gif-helper.apk";
     private static final String STATUS = "app.nogoogle.gboard.HELPER_INSTALL_STATUS";
-    private static final long VERSION = 3; // the version code of the helper inside (gifproxy/build.sh CODE)
+    private static final long VERSION = 4; // the version code of the helper inside (gifproxy/build.sh CODE)
     private static Status receiver; // registered once per process, guarded by HelperApk.class
     private static volatile Runnable listener;
 
@@ -55,7 +55,8 @@ public final class HelperApk {
 
     /**
      * Installed, but older than the one inside: version 1 can't download dictionaries, versions below 3
-     * can't download handwriting models.
+     * handwriting models, versions below 4 the files for typing Chinese, Japanese and Korean, for emoji
+     * search and Emoji Kitchen, and themes.
      */
     public static boolean outdated(Context c) {
         try {

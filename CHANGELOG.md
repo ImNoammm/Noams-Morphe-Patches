@@ -1,3 +1,60 @@
+# [1.7.0](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.6.3...v1.7.0) (2026-12-25)
+
+### Features
+
+* **Any app:** Disable Play Store updates, off unless you pick it, keeps the Play Store from updating the patched app. It doesn't work for root mounts, and going back to the normal app means uninstalling first
+* **Chess.com:** the patches are for chess.com 4.10.38 now, in place of 4.10.29
+* **Chess.com:** Google sign-in goes through MicroG-RE, since Google refuses patched apps. It's still in beta
+* **Chess.com:** Lichess puzzles by theme, and the ones you missed. Download your puzzles again once to get the themes
+* **Chess.com:** Lichess puzzle streaks: every puzzle is harder than the last, until you miss one or take a hint. Pick Streak as the theme
+* **Chess.com:** see how often you solve each theme's Lichess puzzles, weakest first. Tap one to practice it, or pick Weak spots for a mix of your three weakest
+* **Chess.com:** the next puzzle can come by itself after you solve one, off at first
+* **Chess.com:** the accent color can follow your wallpaper
+* **Chess.com:** No ads also stops the ad tracker (AppsFlyer)
+* **Chess.com:** arrows on the new live game screen
+* **Chess.com:** Home can hide the quick start button and the Year in Chess banner
+* **Block Blast:** the patches are for Block Blast 11.2.2 now, in place of 11.0.8
+* **Geocaching:** the patches are for Geocaching 10.26.0 now, in place of 10.21.0
+* **Geocaching:** export your lists to GPX files, for GPS units and c:geo
+* **Geocaching:** a switch shows experimental features Groundspeak hasn't opened to everyone, like More Stats and the Events calendar
+* **Geocaching:** cache attributes show, also offline and in GPX files, the map filters by event date and photos download in their original size
+* **Gboard:** your own stickers and GIFs. Add pictures under GIFs & stickers in No-Google settings and they show in the GIF tab under Mine, with no internet and no helper app. They go out as stickers in WhatsApp and Telegram, moving WebP ones too
+* **Gboard:** Emoji Kitchen, off until you turn it on under GIFs & stickers. The mixes show above the emojis and the pictures come from Google through the network helper app
+* **Gboard:** it types like the original now. Google's servers tell the original Gboard how to read your swipes and taps, and this one never asks them, so it ran on rough built-in values. Now it has the original's: fewer wrong words when you swipe, and a wrong word gets fixed once the next one shows it, like "what time us it" to "what time is it"
+* **Gboard:** more emojis while you type: two for a word, and they stay after the space
+* **Gboard:** Smart Compose: gray text that finishes your sentence while you type English. Tap it or swipe on the space bar to take it. Turn it on in Gboard patches, together with Download dictionaries from Google. It runs on your phone, so what you type stays there
+* **Gboard:** Grammar check: blue lines under grammar mistakes in English, Spanish, French and Portuguese, on your phone too. Turn on Download dictionaries from Google and pick Gboard (no Google) as the spell checker under Corrections & suggestions
+* **Gboard:** Chinese, Japanese and Korean can be typed. They need dictionaries Gboard gets from Google, so Download dictionaries from Google fetches those too now, and the words for emoji search in other languages
+* **Gboard:** Download dictionaries from Google also gets the big English (US) dictionary the original has, and what it needs to tell two languages apart when you type in both
+* **Gboard:** with a physical keyboard, autocorrect works in German, Spanish, French, Italian, Polish and Portuguese too, not only in English
+* **Gboard:** more buttons in the toolbar's menu, as in the original: undo, resize, language, emoji and, when the phone is sideways, a split keyboard
+* **Gboard:** in the list of languages, a menu next to each one moves it up or down
+* **Gboard:** on tablets Gboard's settings open in two panes, the list on the left and the page on the right
+* **Gboard:** a calculator: type = after a sum, like 25*4=, and tap the answer above the keys. Turn it on under Keyboard
+* **Gboard:** Gboard's landscape and gradient themes are back in the theme list once you turn on Download themes from Google
+* **Gboard:** a new switch, Language key works right after typing. Gboard ignores the language key for a moment after every letter, so a quick switch got lost. With the switch off it waits 0.3 seconds like the original, not 0.5
+* **Gboard:** a swipe on the space bar can change the language instead of moving the cursor. Turn it on under Keyboard
+* **Gboard:** Remember the language in each app: an app opens with the language you last switched to in it
+* **Gboard:** back up the keyboard to one file and restore it: settings, languages, learned words, clipboard and your stickers
+* **Gboard:** the keyboard can float by itself when you turn the phone sideways
+* **Gboard:** Space after a suggestion can be turned off, so a word you pick above the keyboard comes without one
+* **Gboard:** the emoticon tab can be hidden too
+* **Gboard:** Gboard 18.8.4 can be patched too, as an experimental version, and 18.2.4 is gone. 18.5.4 is still the one to use
+
+### Bug Fixes
+
+* **Chess.com:** playing a Lichess puzzle again no longer changes your puzzle rating a second time
+* **Chess.com:** no more gray box on the welcome screen with AMOLED black
+* **Geocaching:** caches opened by a link or code show their real type and favorites
+* **Geocaching:** finds and hides sorted by distance start from where you are
+* **Geocaching:** a cache page no longer hangs on a dead connection, and found caches still show as found offline after a restart
+* **Gboard:** translating with the Firefox models gave nonsense in most languages, like Spanish, French, German, Russian and Arabic. They translate properly now
+* **Gboard:** no more "Could not load suggestions" or random GIFs above the emojis. That was Emoji Kitchen, which had no way to load here
+* **Gboard:** on Android 15 and up the keyboard fills the whole width when you turn the phone sideways. A strip of the app used to show next to the camera
+* **Gboard:** when voice typing or a GIF source fails, the keyboard shows why. Android hid those messages while the keyboard's notifications were off
+* **Gboard:** the first dictionary download no longer gives up when the network helper app takes a moment to start
+* **Gboard:** Android's spell checker list had two entries with the same name when Google's Gboard was still installed. Ours is Gboard (no Google) spell checker now
+
 # [1.6.3](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.6.2...v1.6.3) (2026-12-09)
 
 ### Bug Fixes

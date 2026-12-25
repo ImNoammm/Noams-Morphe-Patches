@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. It is generated with ./gradlew generatePatchesList for every release. Manually editing this file can break third party tools that use this file.",
-  "version": "1.6.3",
+  "version": "1.7.0",
   "patches": [
     {
       "name": "AMOLED black",
@@ -20,7 +20,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -33,7 +33,7 @@
     },
     {
       "name": "Accent color",
-      "description": "Your own color in place of chess.com's green, chosen in Noam's Patches → Accent color: buttons, highlights, icons and text of the app.",
+      "description": "Your own color, or your wallpaper's, in place of chess.com's green, chosen in Noam's Patches → Accent color: buttons, highlights, icons and text of the app.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -49,7 +49,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -87,9 +87,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -123,7 +123,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -152,7 +152,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -182,7 +182,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -218,9 +218,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -254,7 +254,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -284,7 +284,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -313,7 +313,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -342,7 +342,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -380,9 +380,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -425,9 +425,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -468,9 +468,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -502,7 +502,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -540,9 +540,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -576,7 +576,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -605,7 +605,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -634,7 +634,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -663,7 +663,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -676,12 +676,13 @@
     },
     {
       "name": "Dictionary downloads",
-      "description": "Adds \"Download dictionaries from Google\" and \"Download handwriting models from Google\" to No-Google settings (both off by default). Only English's dictionary comes with Gboard; with a switch on, Gboard's own downloader gets the other languages' dictionaries (word suggestions, autocorrect), or the handwriting models that writing with a stylus needs, through the network helper app (included), which for this can only reach that Google folder. With it off, the first time a language without a dictionary is used, or stylus writing has no model, a hint says so.",
+      "description": "Adds \"Download dictionaries from Google\", \"Download handwriting models from Google\" and \"Download themes from Google\" to No-Google settings (all off by default). Only English's dictionary comes with Gboard; with a switch on, Gboard's own downloader gets the other languages' dictionaries (word suggestions, autocorrect, emoji search, typing in Chinese, Japanese and Korean) and the models of Smart Compose and Grammar check, the handwriting models that writing with a stylus needs, or its landscape and gradient themes, through the network helper app (included), which for this can only reach those Google folders. With it off, a hint says so the first time something has no dictionary or model.",
       "default": true,
       "category": null,
       "dependencies": [
         "BytecodePatch",
-        "ResourcePatch"
+        "ResourcePatch",
+        "BytecodePatch"
       ],
       "compatiblePackages": [
         {
@@ -700,9 +701,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -743,9 +744,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -759,6 +760,17 @@
           ]
         }
       ],
+      "options": []
+    },
+    {
+      "name": "Disable Play Store updates",
+      "description": "Stops the Play Store from offering updates for the patched app, by giving it the highest version number there is. The app still sees its real one. Going back to the normal app, or to a build without this patch, then means uninstalling first, which deletes the app's data. It does nothing for root mount installs.",
+      "default": false,
+      "category": null,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": null,
       "options": []
     },
     {
@@ -779,7 +791,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -818,7 +830,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -847,7 +859,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -876,7 +888,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -905,7 +917,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -957,9 +969,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1002,9 +1014,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1012,6 +1024,35 @@
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Export lists to GPX",
+      "description": "An Export GPX button in every local list saves its caches, with their descriptions and hints, to a GPX file for a GPS unit, c:geo or another app.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.groundspeak.geocaching.intro",
+          "name": "Geocaching",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "10.26.0",
+              "versionCodes": null,
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }
@@ -1038,7 +1079,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1067,7 +1108,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1096,7 +1137,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1125,7 +1166,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1154,7 +1195,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1190,9 +1231,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1226,7 +1267,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1267,10 +1308,87 @@
     },
     {
       "name": "GIF providers",
-      "description": "Brings the GIF tab back without giving Gboard network access: Gboard's Tenor (Google) requests and GIF downloads are answered from the GIF sources chosen in No-Google settings (KLIPY, GIPHY, nekos.best, Wikimedia Commons, Openverse) through the separate network helper app (included: the GIF tab offers to install it), which can only reach those sites. Off until a GIF source is chosen.",
+      "description": "Brings the GIF tab back without giving Gboard network access: Gboard's Tenor (Google) requests and GIF downloads are answered from the GIF sources chosen in No-Google settings (KLIPY, GIPHY, nekos.best, Wikimedia Commons, Openverse) through the separate network helper app (included: the GIF tab offers to install it), which can only reach those sites. Off until a GIF source is chosen. Your own stickers and GIFs can go in the tab too, without the helper. Emoji Kitchen works the same way, with a list of its mixes inside the keyboard and the pictures from Google. Off until turned on.",
       "default": true,
       "category": null,
       "dependencies": [
+        "BytecodePatch",
+        "ResourcePatch",
+        "BytecodePatch",
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1A73E8",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "18.5.4.993608717-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "18.8.4.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Google sign-in",
+      "description": "Makes signing in with Google work in the patched app, through MicroG-RE (a free app that holds your Google account): Google itself refuses apps that were changed. Without MicroG-RE the Google button says what is missing.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.chess",
+          "name": "Chess.com",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "4.10.38-googleplay",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Grammar check",
+      "description": "Enables Gboard's Corrections & suggestions > Grammar check: blue lines under grammar mistakes in English, Spanish, French and Portuguese, with Gboard as Android's spell checker. Needs \"Download dictionaries from Google\", which gets the models. Ported from jasonwu1994/Gboard-patches (GPLv3).",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
         "BytecodePatch",
         "ResourcePatch",
         "BytecodePatch"
@@ -1292,9 +1410,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1328,7 +1446,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1355,7 +1473,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1384,7 +1502,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1406,6 +1524,35 @@
       ]
     },
     {
+      "name": "Jump to next puzzle",
+      "description": "After you solve a puzzle, chess.com's or Lichess's, the next one can come by itself, as on Lichess. Touching the screen first keeps the solved one. Switch it on in Noam's Patches.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.chess",
+          "name": "Chess.com",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "4.10.38-googleplay",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Keep map in place after closing a cache",
       "description": "Coming back to the map from a cache leaves it where it was instead of moving it and loading again.",
       "default": true,
@@ -1423,7 +1570,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1461,9 +1608,54 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keyboard extras",
+      "description": "Adds switches to No-Google settings → Keyboard for a language key that works right after typing, a swipe on the space bar that changes the language, a language remembered for each app, a floating keyboard in landscape, no space after a suggestion you pick and a calculator that answers a sum when you type =.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "BytecodePatch",
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1A73E8",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "18.5.4.993608717-release-arm64-v8a",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "18.8.4.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1504,9 +1696,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1524,7 +1716,7 @@
     },
     {
       "name": "Lichess Puzzles",
-      "description": "Puzzles from Lichess becomes the Puzzles tab's big button, with chess.com's Solve Puzzles above it. Lichess's puzzles play in chess.com's own puzzle screen (board, coach, sounds), rated on the phone the way Lichess rates them; nothing is sent to chess.com.",
+      "description": "Puzzles from Lichess becomes the Puzzles tab's big button, with chess.com's Solve Puzzles above it. Lichess's puzzles play in chess.com's own puzzle screen (board, coach, sounds), rated on the phone the way Lichess rates them; nothing is sent to chess.com. Pick a theme, such as mates in 1, see which themes you're weak at and practice those, play the ones you missed again, or go for a streak of ever harder ones.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -1541,7 +1733,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1570,7 +1762,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1600,7 +1792,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1629,7 +1821,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1673,7 +1865,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1702,7 +1894,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1731,7 +1923,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1760,7 +1952,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1773,7 +1965,7 @@
     },
     {
       "name": "No ads",
-      "description": "Banner, full-screen and game-over ads are not loaded or shown, and neither are their Remove Ads links: the app's own \"ads enabled\" state and the account's show-ads flag, which are off for members, stay off.",
+      "description": "Banner, full-screen and game-over ads are not loaded or shown, and neither are their Remove Ads links: the app's own \"ads enabled\" state and the account's show-ads flag, which are off for members, stay off. The ad tracker (AppsFlyer) doesn't start either.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -1789,7 +1981,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1818,7 +2010,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1855,9 +2047,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1892,7 +2084,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1922,7 +2114,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1960,9 +2152,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -1985,7 +2177,8 @@
       "category": null,
       "dependencies": [
         "BytecodePatch",
-        "ResourcePatch"
+        "ResourcePatch",
+        "BytecodePatch"
       ],
       "compatiblePackages": [
         {
@@ -2004,9 +2197,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2024,7 +2217,7 @@
     },
     {
       "name": "One sign-in for app and website",
-      "description": "Signing in to the app with username and password also signs in to geocaching.com, which the website features need. The password is kept encrypted with the Android Keystore.",
+      "description": "Signing in to the app with username and password also signs in to geocaching.com, which the website features need. The password is kept encrypted with the Android Keystore. Google sign-in, which Google refuses in patched apps, says so instead of doing nothing.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -2040,7 +2233,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2069,9 +2262,52 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Original Gboard behavior",
+      "description": "Google's servers tell the original Gboard how to behave: how it reads swipes and taps, when it corrects an earlier word, which emojis it suggests. This Gboard can't ask them, so those settings are built in.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1A73E8",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "18.5.4.993608717-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "18.8.4.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -2105,9 +2341,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2169,9 +2405,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2212,9 +2448,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2255,9 +2491,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2291,7 +2527,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2304,7 +2540,7 @@
     },
     {
       "name": "Runtime feature toggles",
-      "description": "Lets the No-Google settings turn off Gboard features that only work through Google servers (Emoji Kitchen, Tenor, Assistant voice, proofread…), hide the GIF and sticker tabs, and keep Gboard in incognito mode everywhere (with the clipboard still working).",
+      "description": "Lets the No-Google settings turn off Gboard features that only work through Google servers (GIF and sticker suggestions, Assistant voice, proofread…), hide the GIF, sticker and emoticon tabs, and keep Gboard in incognito mode everywhere (with the clipboard still working).",
       "default": true,
       "category": null,
       "dependencies": [
@@ -2328,9 +2564,85 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show hidden Experimental features",
+      "description": "Adds the features Groundspeak is still testing to Experimental features: More Stats, Events calendar, Hint Photos, Confetti and more. Some aren't finished, and Map pin multi select needs the Google map.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.groundspeak.geocaching.intro",
+          "name": "Geocaching",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Smart Compose",
+      "description": "Adds a switch for Gboard's Smart Compose: gray text that finishes your sentence in English, in most apps on Android 14 and up and in a few chat apps before that. Needs \"Download dictionaries from Google\", which gets the model. Ported from jasonwu1994/Gboard-patches (GPLv3).",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "BytecodePatch",
+        "ResourcePatch",
+        "BytecodePatch",
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1A73E8",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "18.5.4.993608717-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "18.8.4.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2371,9 +2683,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2408,7 +2720,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2437,7 +2749,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2476,7 +2788,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2515,9 +2827,9 @@
               "description": null
             },
             {
-              "version": "18.2.4.969776716-release-arm64-v8a",
+              "version": "18.8.4.1022711984-release-arm64-v8a",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2552,7 +2864,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2581,7 +2893,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2610,7 +2922,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2637,7 +2949,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2666,7 +2978,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2695,7 +3007,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2724,7 +3036,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2753,7 +3065,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2782,7 +3094,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "4.10.29-googleplay",
+              "version": "4.10.38-googleplay",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2811,7 +3123,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "10.21.0",
+              "version": "10.26.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -2840,7 +3152,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "11.0.8",
+              "version": "11.2.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

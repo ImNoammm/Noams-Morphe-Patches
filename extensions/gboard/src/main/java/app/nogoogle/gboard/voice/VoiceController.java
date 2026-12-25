@@ -29,6 +29,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.nogoogle.gboard.KeyboardNote;
 import app.nogoogle.gboard.NoGoogleSettings;
 import app.nogoogle.gboard.ModMenuActivity;
 import app.nogoogle.gboard.translate.LocalTranslate;
@@ -689,7 +690,7 @@ public final class VoiceController {
     }
 
     private void fail(String message) {
-        main.post(() -> Toast.makeText(ime, message, Toast.LENGTH_LONG).show());
+        KeyboardNote.show(message);
     }
 
     private int dp(float v) {

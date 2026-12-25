@@ -5,7 +5,7 @@ import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
 // Features ported from jasonwu1994's Gboard-patches (https://github.com/jasonwu1994/Gboard-patches,
-// GPLv3): the ones that only override feature flags, by name, so they work on 18.2.4 and 18.5.4 too. Each patch
+// GPLv3): the ones that only override feature flags, by name, so they work on other versions too. Each patch
 // only marks its feature as included; PortedFeatures applies it through the shared flag hook.
 
 private const val CREDIT = " Ported from jasonwu1994/Gboard-patches (GPLv3)."
@@ -39,8 +39,8 @@ private fun portedFeature(id: String, name: String, description: String, vararg 
     }
 }
 
-// Names and descriptions as in Gboard-patches, all selected by default as there (same ids as
-// PortedFeatures.ALL, which also holds his defaults for the switches).
+// Names and descriptions as in Gboard-patches, but for Smart Compose and Grammar check, all selected by default as
+// there (same ids as PortedFeatures.ALL, which also holds the defaults of the switches).
 
 @Suppress("unused")
 val emojiSizePatch = portedFeature("emoji_size", "Change emoji size",
@@ -65,6 +65,18 @@ val quickInsertPatch = portedFeature("quick_insert", "Quick Insert",
 @Suppress("unused")
 val inlineAutofillPatch = portedFeature("inline_autofill", "Enable Inline Autofill Suggestions",
     "Enables inline autofill suggestions in supported contexts.")
+
+@Suppress("unused")
+val smartComposePatch = portedFeature("inline_suggestions", "Smart Compose",
+    "Adds a switch for Gboard's Smart Compose: gray text that finishes your sentence in English, in most apps on " +
+        "Android 14 and up and in a few chat apps before that. Needs \"Download dictionaries from Google\", which " +
+        "gets the model.", smartComposeEnginePatch, serverValuesPatch)
+
+@Suppress("unused")
+val grammarCheckPatch = portedFeature("grammar_checker", "Grammar check",
+    "Enables Gboard's Corrections & suggestions > Grammar check: blue lines under grammar mistakes in English, Spanish, " +
+        "French and Portuguese, with Gboard as Android's spell checker. Needs \"Download dictionaries from Google\", " +
+        "which gets the models.", serverValuesPatch)
 
 @Suppress("unused")
 val accessPointsMenuPatch = portedFeature("access_points_menu", "Access Points menu style",

@@ -3,6 +3,7 @@ package app.nogoogle.gboard;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -17,11 +18,16 @@ import android.provider.DocumentsContract;
 import android.provider.Settings;
 import android.text.InputType;
 import android.text.format.DateFormat;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AbsListView;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.GridView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
@@ -31,6 +37,7 @@ import android.widget.Toast;
 import app.nogoogle.gboard.extras.PortedFeatures;
 import app.nogoogle.gboard.gif.GifBridge;
 import app.nogoogle.gboard.gif.HelperApk;
+import app.nogoogle.gboard.gif.MyPictures;
 import app.nogoogle.gboard.translate.LocalTranslate;
 import app.nogoogle.gboard.translate.LocalTranslateInfo;
 import app.nogoogle.gboard.voice.FutoVoice;
@@ -45,6 +52,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 /** "No-Google" mod menu, opened from an entry injected into Gboard's settings. */
 public class ModMenuActivity extends Activity {
@@ -59,6 +67,9 @@ public class ModMenuActivity extends Activity {
     public static final String EXTRA_INSTALL_HELPER = "install_helper";
     private static final int REQ_MIC = 1;
     private static final int REQ_IMPORT = 2;
+    private static final int REQ_PICTURES = 3;
+    private static final int REQ_BACKUP = 4;
+    private static final int REQ_RESTORE = 5;
 
     private LinearLayout list;
     private int fg;
@@ -158,7 +169,7 @@ public class ModMenuActivity extends Activity {
                 NoGoogleSettings.BLOCK_SYSTEM_AI);
         toggle("Report Play services missing", "Gboard skips all GMS features (logging, flags, learning)",
                 NoGoogleSettings.REPORT_GMS_MISSING);
-        toggle("Turn off online-only features", "Emoji Kitchen, Tenor, Assistant voice, proofread…",
+        toggle("Turn off online-only features", "GIF and sticker suggestions, Assistant voice, proofread…",
                 NoGoogleSettings.DISABLE_ONLINE_FEATURES);
         toggle("Always use incognito mode", "No new words learned and no history kept, in every app "
                 + "(as in private browser tabs)", NoGoogleSettings.ALWAYS_INCOGNITO, this::build);
@@ -171,18 +182,41 @@ public class ModMenuActivity extends Activity {
         buildGif();
 
         header("Keyboard");
-        toggle("Download dictionaries from Google", "Word suggestions and autocorrect in languages other than "
-                + "English (only English comes with Gboard). The network helper app downloads them; for this it "
-                + "can only reach Google's dictionary folder, which sees your IP address and the languages",
+        toggle("Download dictionaries from Google", "Only English comes with Gboard. Other languages need this "
+                + "for word suggestions, autocorrect and emoji search, and Chinese, Japanese and Korean to type "
+                + "properly. English (US) gets the bigger dictionary the original Gboard has (34 MB, after a restart), "
+                + "Smart Compose and Grammar check their models. The network helper app downloads them; for this it can "
+                + "only reach Google's dictionary folders, which see your IP address and the languages",
                 NoGoogleSettings.DICTIONARY_DOWNLOADS, () -> downloadsChanged(NoGoogleSettings.DICTIONARY_DOWNLOADS));
         toggle("Download handwriting models from Google", "Writing with a stylus in text fields. The network "
                 + "helper app downloads them; for this it can only reach Google's handwriting folder, which sees "
                 + "your IP address and the languages. Restart Gboard after turning it on",
                 NoGoogleSettings.HANDWRITING_DOWNLOADS,
                 () -> downloadsChanged(NoGoogleSettings.HANDWRITING_DOWNLOADS));
+        toggle("Download themes from Google", "Landscapes and gradients in Gboard's theme list. The network helper "
+                + "app downloads them; for this it can only reach Google's theme folder, which sees your IP address "
+                + "and the themes you pick", NoGoogleSettings.THEME_DOWNLOADS,
+                () -> downloadsChanged(NoGoogleSettings.THEME_DOWNLOADS));
         toggle("Keep the keyboard left-to-right", "Right-to-left languages (Hebrew, Arabic…) change only the "
                 + "letters: nothing is mirrored and the keyboard's menus stay in the phone's language. Restart "
                 + "Gboard after changing", NoGoogleSettings.KEEP_LTR);
+        if (KeyboardExtras.patched()) {
+            toggle("Language key works right after typing", "Gboard ignores it for a moment after every letter",
+                    NoGoogleSettings.LANGUAGE_KEY_AT_ONCE);
+            toggle("Swipe the space bar to change the language", "Instead of moving the cursor. Glide cursor control in "
+                    + "Gboard's Glide typing settings has to be on, and cursor trackpad mode off",
+                    NoGoogleSettings.LANGUAGE_SWIPE);
+            toggle("Remember the language in each app", "An app opens with the language you last switched to in it. "
+                    + "Restart Gboard after changing", NoGoogleSettings.LANGUAGE_PER_APP);
+            toggle("Floating keyboard in landscape", "Turn the phone sideways and the keyboard floats",
+                    KeyboardExtras.gboardSetting(KeyboardExtras.FLOAT_IN_LANDSCAPE),
+                    on -> KeyboardExtras.gboardSetting(KeyboardExtras.FLOAT_IN_LANDSCAPE, on));
+            toggle("Space after a suggestion", "Added when you pick a word above the keyboard",
+                    KeyboardExtras.gboardSetting(KeyboardExtras.AUTO_SPACE),
+                    on -> KeyboardExtras.gboardSetting(KeyboardExtras.AUTO_SPACE, on));
+            toggle("Calculator", "Type = after a sum, like 25*4=, and tap the answer above the keys",
+                    NoGoogleSettings.CALCULATOR);
+        }
         if (BottomRow.patched()) {
             choice("Space bar row height", NoGoogleSettings.BOTTOM_ROW_HEIGHT,
                     new String[]{"stock", "90", "80", "70", "60", "50"},
@@ -257,6 +291,17 @@ public class ModMenuActivity extends Activity {
 
         buildModels();
 
+        header("Backup");
+        action("Back up the keyboard", "Settings, languages, learned words, clipboard and your stickers, in one file. "
+                        + "The voice and translation models aren't in it",
+                v -> startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip")
+                        .putExtra(Intent.EXTRA_TITLE, "gboard-backup-"
+                                + DateFormat.format("yyyy-MM-dd", System.currentTimeMillis()) + ".zip"), REQ_BACKUP));
+        action("Restore a backup", "Replaces all of it with what is in the file",
+                v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip"), REQ_RESTORE));
+
         header("Blocked calls (this session)");
         List<String> log = NoGoogleSettings.blockedLog();
         if (log.isEmpty()) note("Nothing blocked yet.");
@@ -324,13 +369,17 @@ public class ModMenuActivity extends Activity {
 
     /** @param changed run after the switch changes (e.g. rebuild rows that depend on it) */
     private void toggle(String title, String summary, String key, Runnable changed) {
-        LinearLayout row = row(title, summary);
-        Switch s = new Switch(this);
-        s.setChecked(NoGoogleSettings.bool(key));
-        s.setOnCheckedChangeListener((b, checked) -> {
+        toggle(title, summary, NoGoogleSettings.bool(key), checked -> {
             NoGoogleSettings.put(key, checked);
             if (changed != null) list.post(changed);
         });
+    }
+
+    private void toggle(String title, String summary, boolean on, Consumer<Boolean> set) {
+        LinearLayout row = row(title, summary);
+        Switch s = new Switch(this);
+        s.setChecked(on);
+        s.setOnCheckedChangeListener((b, checked) -> set.accept(checked));
         row.addView(s);
         row.setOnClickListener(v -> s.toggle());
     }
@@ -398,7 +447,7 @@ public class ModMenuActivity extends Activity {
                 });
     }
 
-    /** Turning dictionary or handwriting downloads on installs (or updates) the network helper app if needed. */
+    /** Turning a download or Emoji Kitchen on installs (or updates) the network helper app if needed. */
     private void downloadsChanged(String key) {
         if (NoGoogleSettings.bool(key) && (HelperApk.state(this) != HelperApk.READY || HelperApk.outdated(this))) {
             HelperApk.install(this);
@@ -409,14 +458,14 @@ public class ModMenuActivity extends Activity {
         header("GIFs & stickers");
         int helper = HelperApk.state(this);
         boolean old = helper == HelperApk.READY && HelperApk.outdated(this);
-        note((old ? "Network helper app: an older version, which can't download dictionaries or handwriting "
-                        + "models. Updating it from here fixes that."
+        note((old ? "Network helper app: an older version, so some downloads fail. Updating it from here fixes that."
                 : helper == HelperApk.READY ? "Network helper app: installed."
                 : helper == HelperApk.MISSING ? "Network helper app: NOT installed, so GIFs can't load."
                 : "Network helper app: installed some other way, and it doesn't serve this keyboard, so GIFs "
                         + "can't load. Reinstalling it from here fixes that.")
                 + " Gboard itself still has no internet: GIF searches and pictures go through that separate "
-                + "app, which can only reach the GIF sites below (and the model, dictionary and handwriting downloads). The site you search sees your search words "
+                + "app, which can only reach the GIF sites below, Emoji Kitchen's pictures and the model, "
+                + "dictionary, handwriting and theme downloads. The site you search sees your search words "
                 + "and your IP address, nothing else you type. Each enabled source is a chip in the GIF tab; "
                 + "tap one to search there.");
         if (helper != HelperApk.READY || old) {
@@ -425,6 +474,7 @@ public class ModMenuActivity extends Activity {
                     "It comes with this keyboard", v -> HelperApk.install(this));
         }
         for (GifBridge.Source source : GifBridge.SOURCES) {
+            if (source.mine()) continue;
             String key = NoGoogleSettings.GIF_SOURCE_PREFIX + source.id;
             toggle(source.label, source.about, key, () -> {
                 GifBridge.sourcesChanged();
@@ -434,7 +484,97 @@ public class ModMenuActivity extends Activity {
                 text("    " + source.label + " API key", "Paste the key here", source.keySetting);
             }
         }
+        int mine = MyPictures.list().length;
+        action("My stickers and GIFs", mine == 0 ? "Add your own pictures to the GIF tab. They stay on this phone"
+                : mine + (mine == 1 ? " picture" : " pictures") + ", in the GIF tab under Mine", v -> myPictures());
+        toggle("Emoji Kitchen", "Stickers that mix the emojis you pick, shown above the emojis. The network helper app "
+                + "gets the pictures from Google, which sees your IP address and the mixes", NoGoogleSettings.EMOJI_KITCHEN,
+                () -> downloadsChanged(NoGoogleSettings.EMOJI_KITCHEN));
         toggle("Hide sticker tab", "Sticker search needs internet", NoGoogleSettings.HIDE_STICKER_TAB);
+        toggle("Hide emoticon tab", "The one with :-)", NoGoogleSettings.HIDE_EMOTICON_TAB);
+    }
+
+    private void myPictures() {
+        File[] pictures = MyPictures.list();
+        if (pictures.length == 0) {
+            pickPictures();
+            return;
+        }
+        GridView grid = new GridView(this);
+        grid.setNumColumns(4);
+        grid.setPadding(dp(16), dp(8), dp(16), 0);
+        grid.setAdapter(new Thumbnails(this, pictures));
+        AlertDialog all = new AlertDialog.Builder(this)
+                .setTitle("My stickers and GIFs")
+                .setMessage("Tap one to remove it.")
+                .setView(grid)
+                .setPositiveButton("Add", (d, which) -> pickPictures())
+                .setNegativeButton("Close", null)
+                .show();
+        grid.setOnItemClickListener((parent, v, position, id) -> new AlertDialog.Builder(this)
+                .setTitle("Remove this picture?")
+                .setPositiveButton("Remove", (d, which) -> {
+                    //noinspection ResultOfMethodCallIgnored
+                    pictures[position].delete();
+                    all.dismiss();
+                    GifBridge.sourcesChanged();
+                    build();
+                    if (pictures.length > 1) myPictures();
+                })
+                .setNegativeButton("Cancel", null)
+                .show());
+    }
+
+    private static final class Thumbnails extends ArrayAdapter<File> {
+        private final ModMenuActivity page;
+
+        Thumbnails(ModMenuActivity page, File[] pictures) {
+            super(page, 0, pictures);
+            this.page = page;
+        }
+
+        @Override
+        public View getView(int position, View old, ViewGroup parent) {
+            ImageView v = (ImageView) old;
+            if (v == null) {
+                v = new ImageView(page);
+                v.setLayoutParams(new AbsListView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, page.dp(80)));
+                v.setPadding(page.dp(4), page.dp(4), page.dp(4), page.dp(4));
+            }
+            v.setImageURI(Uri.fromFile(getItem(position)));
+            v.setContentDescription(MyPictures.title(getItem(position)));
+            return v;
+        }
+    }
+
+    private void pickPictures() {
+        startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), REQ_PICTURES);
+    }
+
+    private void addPictures(Intent data) {
+        List<Uri> picked = new ArrayList<>();
+        ClipData several = data.getClipData();
+        for (int i = 0; several != null && i < several.getItemCount(); i++) picked.add(several.getItemAt(i).getUri());
+        if (several == null) picked.add(data.getData());
+        Handler main = new Handler(Looper.getMainLooper());
+        new Thread(() -> {
+            int added = 0;
+            for (Uri picture : picked) {
+                try {
+                    MyPictures.add(this, picture);
+                    added++;
+                } catch (Throwable t) {
+                    Log.w("NoGoogleGif", "picture not added", t);
+                }
+            }
+            int failed = picked.size() - added;
+            main.post(() -> {
+                if (failed > 0) Toast.makeText(this, failed + " couldn't be added", Toast.LENGTH_LONG).show();
+                GifBridge.sourcesChanged();
+                build();
+            });
+        }, "nogoogle-pictures").start();
     }
 
     /** Features ported from jasonwu1994/Gboard-patches that were selected when patching. */
@@ -447,6 +587,7 @@ public class ModMenuActivity extends Activity {
             if (!PortedFeatures.included(f)) continue;
             switch (f.kind) {
                 case PortedFeatures.SWITCH:
+                case PortedFeatures.SMART_COMPOSE:
                     toggle(f.name, f.description, f.setting());
                     break;
                 case PortedFeatures.MENU_STYLE:
@@ -599,6 +740,11 @@ public class ModMenuActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (resultCode == RESULT_OK && data != null) {
+            if (requestCode == REQ_PICTURES) addPictures(data);
+            if (requestCode == REQ_BACKUP) backUp(data.getData());
+            if (requestCode == REQ_RESTORE) restore(data.getData());
+        }
         if (requestCode != REQ_IMPORT || resultCode != RESULT_OK || data == null || data.getData() == null) return;
         Uri tree = data.getData();
         Toast.makeText(this, "Importing models…", Toast.LENGTH_SHORT).show();
@@ -618,6 +764,36 @@ public class ModMenuActivity extends Activity {
                 build();
             });
         }, "nogoogle-import").start();
+    }
+
+    private void backUp(Uri to) {
+        new Thread(() -> {
+            String result = "Backup saved";
+            try {
+                Backup.save(this, getContentResolver().openOutputStream(to, "wt"));
+            } catch (Throwable t) {
+                result = "Backup failed: " + t.getMessage();
+            }
+            String message = result;
+            runOnUiThread(() -> Toast.makeText(this, message, Toast.LENGTH_LONG).show());
+        }, "nogoogle-backup").start();
+    }
+
+    private void restore(Uri from) {
+        new AlertDialog.Builder(this)
+                .setTitle("Restore this backup?")
+                .setMessage("The keyboard's settings, learned words, clipboard and stickers are replaced, and it restarts.")
+                .setPositiveButton("Restore", (d, which) -> new Thread(() -> {
+                    try {
+                        Backup.restore(this, getContentResolver().openInputStream(from));
+                        GifBridge.sourcesChanged();
+                        android.os.Process.killProcess(android.os.Process.myPid());
+                    } catch (Throwable t) {
+                        runOnUiThread(() -> Toast.makeText(this, "Not restored: " + t.getMessage(), Toast.LENGTH_LONG).show());
+                    }
+                }, "nogoogle-restore").start())
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     /** Copies whisper/, llm/ and translate/ (or loose .bin files) from a SAF tree into the models dir. */

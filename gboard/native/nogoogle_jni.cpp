@@ -102,10 +102,10 @@ struct WhisperHandle {
 
 bool abort_cb(void *user) { return static_cast<WhisperHandle *>(user)->abort; }
 
-// Reads "dec-depth: N" from the YAML config Marian embeds in the model file.
+// Reads "dec-depth: N" from the YAML config Marian embeds in the model file: at the end of Mozilla's, which have up to 44 MB.
 size_t decoder_depth(const std::string &model_path) {
   std::ifstream in(model_path, std::ios::binary);
-  std::vector<char> head(1 << 20);
+  std::vector<char> head(3 << 24);
   in.read(head.data(), head.size());
   std::string text(head.data(), in.gcount());
   auto pos = text.find("dec-depth: ");
