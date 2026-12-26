@@ -16,7 +16,7 @@ internal object Constants {
             AppTarget(
                 version = BUMP_VERSION,
                 minSdk = 32,
-                description = "Needs root: patch it in Root mount mode. Without root the map stays empty.",
+                description = "Works without root, with a free map. With root (Root mount mode) it keeps Google's map.",
             ),
         ),
     )
@@ -30,6 +30,7 @@ internal object Constants {
     const val CALLS = "$EXTENSION_PACKAGE/Calls;"
     const val CLOSED_LOCATION = "$EXTENSION_PACKAGE/ClosedLocation;"
     const val FAKE_LOCATION = "$EXTENSION_PACKAGE/FakeLocation;"
+    const val FREE_MAP = "$EXTENSION_PACKAGE/FreeMap;"
     const val GHOST = "$EXTENSION_PACKAGE/Ghost;"
     const val CORE_ANSWERS = "$EXTENSION_PACKAGE/CoreAnswers;"
     const val GHOST_BUTTON = "$EXTENSION_PACKAGE/GhostButton;"

@@ -17,7 +17,7 @@ private const val SUFFIX = "noam"
 val clonePatch = resourcePatch(
     name = "Clone Bump",
     description = "Renames the app to co.amo.android.location.$SUFFIX so it installs next to the real Bump app " +
-        "instead of over it. The clone's map stays empty, because Google only sends it to an app signed by amo.",
+        "instead of over it. The clone needs \"Map without root\" to have a map.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY)

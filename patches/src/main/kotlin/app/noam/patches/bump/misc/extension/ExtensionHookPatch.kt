@@ -4,9 +4,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.noam.patches.bump.shared.Constants
-import app.noam.patches.bump.shared.code
-import app.noam.patches.bump.shared.methodReference
-import com.android.tools.smali.dexlib2.Opcode
 
 /** Gives the extension the app's context. */
 internal val extensionHookPatch = bytecodePatch(
@@ -21,12 +18,9 @@ internal val extensionHookPatch = bytecodePatch(
             val classDef = classDefBy(type)
             val onCreate = classDef.methods.firstOrNull { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" }
             if (onCreate != null) {
-                val superCall = onCreate.code().indexOfFirst {
-                    it.opcode == Opcode.INVOKE_SUPER && it.methodReference?.name == "onCreate"
-                }
-                if (superCall < 0) throw PatchException("$type.onCreate() never calls super.onCreate()")
+                // First of all, because onCreate() already picks the map engine.
                 mutableClassDefBy(type).methods.single { it.name == "onCreate" && it.parameterTypes.isEmpty() }
-                    .addInstruction(superCall + 1, "invoke-static/range { p0 .. p0 }, ${Constants.UTILS}->onApplicationCreate(Landroid/app/Application;)V")
+                    .addInstruction(0, "invoke-static/range { p0 .. p0 }, ${Constants.UTILS}->onApplicationCreate(Landroid/app/Application;)V")
                 return@execute
             }
             type = classDef.superclass

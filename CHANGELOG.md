@@ -1,3 +1,10 @@
+# [1.8.1](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.8.0...v1.8.1) (2026-12-26)
+
+### Features
+
+* **Bump:** Map without root. Google only sends its map to an app signed by amo, so without root the map used to stay empty. Now you get a free one from OpenStreetMap there, in Bump's own colors: light, dark and satellite, with names in your language, and a globe when you zoom all the way out. With root (Root mount mode) Bump keeps Google's map
+* **Bump:** a clone made with Clone Bump has a map now too, the same free one
+
 # [1.8.0](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.7.0...v1.8.0) (2026-12-26)
 
 ### Features

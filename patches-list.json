@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. It is generated with ./gradlew generatePatchesList for every release. Manually editing this file can break third party tools that use this file.",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "patches": [
     {
       "name": "AMOLED black",
@@ -517,7 +517,7 @@
     },
     {
       "name": "Clone Bump",
-      "description": "Renames the app to co.amo.android.location.noam so it installs next to the real Bump app instead of over it. The clone's map stays empty, because Google only sends it to an app signed by amo.",
+      "description": "Renames the app to co.amo.android.location.noam so it installs next to the real Bump app instead of over it. The clone needs \"Map without root\" to have a map.",
       "default": false,
       "category": null,
       "dependencies": [],
@@ -2247,6 +2247,36 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Map without root",
+      "description": "Google only sends Bump's map to an app signed by amo, so without root it stays empty. This shows a free map from OpenStreetMap instead, in Bump's own colors, with satellite photos too. With root (Root mount mode) Bump keeps Google's map.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "co.amo.android.location",
+          "name": "Bump",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.141.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]

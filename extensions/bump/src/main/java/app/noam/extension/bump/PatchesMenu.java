@@ -107,6 +107,14 @@ final class PatchesMenu {
             list.addView(hidden);
         }
 
+        if (Features.freeMap() && FreeMap.needed()) {
+            TextView map = Ui.text(context, "Map: " + FreeMap.CREDIT + ". Satellite: " + FreeMap.PHOTOS + ".", 13, Ui.SUBTEXT, false);
+            map.setLineSpacing(Ui.dp(context, 3), 1f);
+            map.setPadding(Ui.dp(context, 16), Ui.dp(context, 4), Ui.dp(context, 16), 0);
+            map.setOnClickListener(view -> FreeMap.showLicense(context));
+            list.addView(map);
+        }
+
         ScrollView scroll = new ScrollView(context);
         scroll.setClipToPadding(false);
         scroll.addView(list);

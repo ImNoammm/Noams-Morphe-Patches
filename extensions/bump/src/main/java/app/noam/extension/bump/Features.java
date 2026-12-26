@@ -41,6 +41,10 @@ public final class Features {
         return false;
     }
 
+    public static boolean freeMap() {
+        return false;
+    }
+
     public static boolean friendsMusic() {
         return false;
     }

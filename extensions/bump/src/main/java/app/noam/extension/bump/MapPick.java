@@ -69,13 +69,16 @@ public final class MapPick {
      */
     public static Object longPress(Object listener, Object latLng) {
         if (!OURS.contains(listener)) return latLng;
-        if (!Utils.getBoolean(FakeLocation.KEY, false)) return null;
         Matcher match = LAT_LNG.matcher(String.valueOf(latLng));
-        if (!match.find()) return null;
-        String spot = String.format(Locale.US, "%.6f, %.6f",
-                Double.parseDouble(match.group(1)), Double.parseDouble(match.group(2)));
-        MAIN.post(() -> ask(spot));
+        if (match.find()) longPress(Double.parseDouble(match.group(1)), Double.parseDouble(match.group(2)));
         return null;
+    }
+
+    /** A long press at this spot, on Google's map or on the free one. */
+    static void longPress(double latitude, double longitude) {
+        if (!Utils.getBoolean(FakeLocation.KEY, false)) return;
+        String spot = String.format(Locale.US, "%.6f, %.6f", latitude, longitude);
+        MAIN.post(() -> ask(spot));
     }
 
     private static void ask(String spot) {

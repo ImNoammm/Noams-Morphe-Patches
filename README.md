@@ -76,11 +76,12 @@ Right now it has patches for these apps:
   you switch tabs, and you get a native description viewer, photo downloads and one sign-in for the app and the
   website. If map search stops finding caches, sign in to geocaching.com again from the map's menu.
 
-- Bump 2.141.0 (arm64, Android 12L and up, needs root): amo's friend map. Pick Root mount mode in Morphe Manager, which
-  puts it over the Bump from the Play Store. Installed without root it opens, but the map stays empty, because Google
-  only sends it to an app signed by amo. Ghost mode is a button on the map: while it's on, friends don't see that you're
-  online, in a chat or typing, and your location keeps updating. Hold it to turn it off. You can hide that you looked at
-  a friend's profile or spot and that you're on a call, show a battery level you pick, hold a spot on the map to be seen
+- Bump 2.141.0 (arm64, Android 12L and up): amo's friend map. It works without root: Google only sends its map to an app
+  signed by amo, so you get a free one from OpenStreetMap instead, in Bump's own colors, light, dark and satellite, with
+  names in your language. With root, pick Root mount mode in Morphe Manager. That puts it over the Bump from the Play
+  Store and keeps Google's map. Ghost mode is a button on the map: while it's on, friends don't see that you're online,
+  in a chat or typing, and your location keeps updating. Hold it to turn it off. You can hide that you looked at a
+  friend's profile or spot and that you're on a call, show a battery level you pick, hold a spot on the map to be seen
   there, and share your location only while Bump is open. Friends' stickers can show in the corner instead of over the
   whole screen, and you can send many at once. Songs friends share can show without connecting Spotify, Hebrew and
   Arabic read the right way in chat, and Bump Club's look can be unlocked on your phone only. No ad for Bump Club, no
@@ -162,6 +163,8 @@ The list of Emoji Kitchen mixes comes from `gboard/emojikitchen/make.py` and the
 - Geocaching's map search and cache pages read geocaching.com the way [c:geo](https://github.com/cgeo/cgeo) does,
   and some of its page patterns come from c:geo (Apache-2.0). Its map layers come from OpenStreetMap, OpenTopoMap
   and Esri.
+- Bump's map without root comes from [OpenFreeMap](https://openfreemap.org), with data from
+  [OpenStreetMap](https://www.openstreetmap.org/copyright), and its satellite photos come from Esri.
 - Parts of the chess.com Stockfish analysis, Game Review, Lichess puzzles, bot and Play Coach patches and the clone
   option come from [PrathxmOp/Prathxm-Patches](https://github.com/PrathxmOp/Prathxm-Patches) (GPL-3.0).
 - chess.com's Stockfish analysis runs [Stockfish](https://github.com/official-stockfish/Stockfish) 19 (GPL-3.0),
