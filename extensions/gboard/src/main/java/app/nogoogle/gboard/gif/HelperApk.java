@@ -15,6 +15,7 @@ import android.widget.Toast;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.UUID;
 
 /**
  * The network helper app comes inside the keyboard (assets/nogoogle/gif-helper.apk, added by the
@@ -28,7 +29,8 @@ public final class HelperApk {
 
     private static final String TAG = "NoGoogleGif";
     private static final String ASSET = "nogoogle/gif-helper.apk";
-    private static final String STATUS = "app.nogoogle.gboard.HELPER_INSTALL_STATUS";
+    /** Another name each time the keyboard starts: before Android 13 any app that knows it could send this. */
+    private static final String STATUS = "app.nogoogle.gboard.HELPER_INSTALL_STATUS." + UUID.randomUUID();
     private static final long VERSION = 4; // the version code of the helper inside (gifproxy/build.sh CODE)
     private static Status receiver; // registered once per process, guarded by HelperApk.class
     private static volatile Runnable listener;
@@ -114,8 +116,7 @@ public final class HelperApk {
         receiver = new Status();
         IntentFilter filter = new IntentFilter(STATUS);
         if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        else app.registerReceiver(receiver, filter, // the permission AndroidX has for this: only this app has it
-                app.getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", null);
+        else app.registerReceiver(receiver, filter);
     }
 
     private static final class Status extends BroadcastReceiver {

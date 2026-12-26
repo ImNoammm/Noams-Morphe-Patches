@@ -1,3 +1,9 @@
+# [1.8.2](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.8.1...v1.8.2) (2026-12-26)
+
+### Bug Fixes
+
+* **Gboard:** on Android 12L, installing the network helper app from the settings works again. Since 1.8.0 the Install button did nothing there
+
 # [1.8.1](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.8.0...v1.8.1) (2026-12-26)
 
 ### Features
