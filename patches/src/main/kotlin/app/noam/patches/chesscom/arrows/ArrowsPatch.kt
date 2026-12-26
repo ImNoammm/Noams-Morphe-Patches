@@ -74,6 +74,16 @@ internal object BottomButtonFingerprint : Fingerprint(
 private fun Instruction.isString(value: String) =
     ((this as? ReferenceInstruction)?.reference as? StringReference)?.string == value
 
+/** The part of the method that draws the bar: one case, where R8 merged the bar's lambda with others. */
+private fun Method.barCase(): List<Instruction> {
+    val code = instructionList()
+    val title = code.indexOfFirst { it.isString(BOTTOM_ACTIONS_BAR) }
+    return code.subList(
+        indexOfLast(title) { it.opcode == Opcode.RETURN_OBJECT } + 1,
+        indexOfFirst(title) { it.opcode == Opcode.RETURN_OBJECT },
+    )
+}
+
 /** "name(parameters)return" of a call to the composer, or null. */
 private fun Instruction.composerCall() = methodReference?.takeIf { it.definingClass == COMPOSER }?.let {
     "${it.name}(${it.parameterTypes.joinToString("")})${it.returnType}"
@@ -280,18 +290,15 @@ val arrowsPatch = bytecodePatch(
             }
             val bars = own.ifEmpty {
                 made.mapNotNull { classDefByOrNull(it) }.flatMap(::barsIn).filter { (_, method) ->
-                    val code = method.instructionList()
-                    val title = code.indexOfFirst { it.isString(BOTTOM_ACTIONS_BAR) }
-                    val start = method.indexOfLast(title) { it.opcode == Opcode.RETURN_OBJECT } + 1
-                    val end = method.indexOfFirst(title) { it.opcode == Opcode.RETURN_OBJECT }
-                    code.subList(start, end).any { (it as? ReferenceInstruction)?.reference.toString().contains("$screen/") }
+                    method.barCase().any { (it as? ReferenceInstruction)?.reference.toString().contains("$screen/") }
                 }
             }
             val (barClass, barMethod) = bars.singleOrNull()
                 ?: throw PatchException("Expected one bottom bar in $screen, found ${bars.size}")
             mutableClassDefBy(barClass).methods.single { it.name == barMethod.name && it.parameterTypes == barMethod.parameterTypes }.apply {
                 // A case of a lambda R8 merged others into: invoke(row, composer, changed). The row
-                // and the composer stay in p1 and p2, which the method never overwrites.
+                // and the composer stay in p1 and p2, which neither the method's start nor the bar's
+                // case overwrites (another case may).
                 val registers = implementation!!.registerCount
                 val row = registers - 3
                 if (AccessFlags.STATIC.isSet(accessFlags) || parameterTypes.joinToString("") != "Ljava/lang/Object;".repeat(3) ||
@@ -299,7 +306,9 @@ val arrowsPatch = bytecodePatch(
                 ) {
                     throw PatchException("Unexpected bottom bar method in $barClass")
                 }
-                if (instructions.any { instruction ->
+                val start = instructions.takeWhile { it.opcode != Opcode.PACKED_SWITCH && it.opcode != Opcode.SPARSE_SWITCH }
+                val case = barCase()
+                if ((start + case).any { instruction ->
                         instruction.opcode.setsRegister() && (instruction as OneRegisterInstruction).registerA.let {
                             it == row || it == row + 1 || (instruction.opcode.setsWideRegister() && it + 1 == row)
                         }
@@ -307,7 +316,7 @@ val arrowsPatch = bytecodePatch(
                 ) {
                     throw PatchException("The bottom bar in $barClass overwrites its row or composer")
                 }
-                if (instructions.none { it.methodReference?.let { call -> call.definingClass == button.definingClass && call.name == button.name } == true }) {
+                if (case.none { it.methodReference?.let { call -> call.definingClass == button.definingClass && call.name == button.name } == true }) {
                     throw PatchException("The bottom bar in $barClass has no buttons")
                 }
 

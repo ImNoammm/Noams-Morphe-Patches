@@ -41,8 +41,7 @@ public final class Upsells {
                 case "AccountUpgrade":
                     return upgradeType(value(description, "type"), description, fragmentManager);
                 case "PeriodicUpgradeV6":
-                case "SpringSale":
-                case "SpringSalePicnic":
+                case "Sale":
                 case "AccountUpgradePrepaidPlan":
                     return true; // Promotions nobody asked for.
                 default:

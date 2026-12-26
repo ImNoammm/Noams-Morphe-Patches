@@ -22,8 +22,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * "Download dictionaries from Google", "Download handwriting models from Google" and "Download themes from
- * Google" (all off by default). Only English's dictionary comes with Gboard: the other languages' dictionaries
+ * The dictionaries, handwriting models and themes from Google (No-Google settings → Downloads, all off by
+ * default). Only English's dictionary comes with Gboard: the other languages' dictionaries
  * (word suggestions, autocorrect, emoji search, typing in Chinese, Japanese and Korean) are downloaded from
  * Google when a language is used, and so are the bigger dictionary the original has for US English, the models of
  * Smart Compose and Grammar check, the models that read handwriting (writing with a stylus) and most themes. With a
@@ -56,7 +56,6 @@ public final class Dictionaries {
     private static final String THEMES = KEYBOARD + "theme/";
     // A language's manifest, fetched before its dictionary: <metadata url>-perlang/<language tag>.json?v=...
     private static final String PER_LANGUAGE = "-perlang/";
-    private static final String TURN_ON = ": turn on \"Download dictionaries from Google\" in No-Google settings";
     private static final Map<String, Boolean> BUNDLED = new ConcurrentHashMap<>(); // language tag: comes with Gboard
     private static final Set<String> HINTED = ConcurrentHashMap.newKeySet();
 
@@ -75,16 +74,17 @@ public final class Dictionaries {
         if (NoGoogleSettings.bool(setting)) return PackageManager.PERMISSION_GRANTED;
         String tag = language(url);
         if (tag != null && Boolean.FALSE.equals(BUNDLED.get(tag))) {
-            hint(tag, "No word suggestions or emoji search in " + Locale.forLanguageTag(tag).getDisplayName() + TURN_ON);
+            hint(tag, "Word suggestions and emoji search in " + Locale.forLanguageTag(tag).getDisplayName()
+                    + " need Google's dictionary");
         } else if (url.startsWith(CHINESE_KOREAN)) {
-            hint(CHINESE_KOREAN, "Typing Chinese or Korean needs Google's dictionary" + TURN_ON);
+            hint(CHINESE_KOREAN, "Typing Chinese or Korean needs Google's dictionary");
         } else if (url.startsWith(JAPANESE)) {
-            hint(JAPANESE, "Kanji need Google's Japanese dictionary" + TURN_ON);
+            hint(JAPANESE, "Kanji need Google's Japanese dictionary");
         } else if (url.startsWith(NEXT_WORDS) && PortedFeatures.smartCompose()) {
-            hint(NEXT_WORDS, "Smart Compose needs Google's English model" + TURN_ON);
+            hint(NEXT_WORDS, "Smart Compose needs Google's English model");
         } else if (url.startsWith(GRAMMAR) && NoGoogleSettings.bool(NoGoogleSettings.GRAMMAR_HINT)) {
             NoGoogleSettings.put(NoGoogleSettings.GRAMMAR_HINT, false); // only once ever: Grammar check starts on
-            hint(GRAMMAR, "Grammar check needs a model from Google" + TURN_ON);
+            hint(GRAMMAR, "Grammar check needs a model from Google");
         }
         return granted;
     }
@@ -133,8 +133,7 @@ public final class Dictionaries {
     public static void stylusFailed(Object status) {
         if ("NOT_DOWNLOADED".equals(String.valueOf(status))
                 && !NoGoogleSettings.bool(NoGoogleSettings.HANDWRITING_DOWNLOADS)) {
-            hint("handwriting", "Writing with a stylus needs Google's handwriting model: turn on "
-                    + "\"Download handwriting models from Google\" in No-Google settings");
+            hint("handwriting", "Writing with a stylus needs Google's handwriting model");
         }
     }
 
@@ -148,7 +147,7 @@ public final class Dictionaries {
 
     /** A note on the keyboard, once per key while it runs. */
     private static void hint(String key, String message) {
-        if (HINTED.add(key)) KeyboardNote.show(message);
+        if (HINTED.add(key)) KeyboardNote.show(message, ModMenuActivity.SECTION_DOWNLOADS);
     }
 
     /**
@@ -190,7 +189,7 @@ public final class Dictionaries {
                 String setting = setting(url.toString());
                 String what = NoGoogleSettings.HANDWRITING_DOWNLOADS.equals(setting) ? "handwriting models"
                         : NoGoogleSettings.THEME_DOWNLOADS.equals(setting) ? "themes" : "dictionaries";
-                if (fix != null) hint("helper", "To download " + what + ", " + fix + " the network helper app in No-Google settings");
+                if (fix != null) hint("helper", "To download " + what + ", " + fix + " the network helper app");
                 throw e;
             }
             try {

@@ -1,3 +1,61 @@
+# [1.8.0](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.7.0...v1.8.0) (2026-12-26)
+
+### Features
+
+* **Bump:** a new app in the source, for Bump 2.141.0. It needs root: pick Root mount mode in Morphe Manager. Installed without root the map stays empty, because Google only sends it to an app signed by amo
+* **Bump:** Ghost mode, a button on the map under the bell. While it's on, Bump doesn't send that you have the app open, that you're in a chat, or what you're typing, and your location keeps sharing. Hold the button to turn it off
+* **Bump:** Hide that I looked, so friends don't see you in their profile or map viewers when you open their profile or check their spot
+* **Bump:** Fake my location: hold a spot on the map and friends see you there. It isn't a mock-location app, so Bump doesn't mark the spot as faked
+* **Bump:** No location while closed, so Bump follows you only while it's open and doesn't ask for the "Allow all the time" permission
+* **Bump:** Hide my calls and Hide my battery: friends don't see that you're on a call, and see a battery percent you pick
+* **Bump:** Sticker bursts: hold a sticker through a countdown, let go, and send as many at once as you type
+* **Bump:** Friends' stickers on the side, a small list in the corner instead of Bump's full-screen takeover
+* **Bump:** See friends' music without connecting Spotify, Hebrew and Arabic the right way round in chat, and a switch for features Bump keeps off
+* **Bump:** Client side premium unlock shows Bump Club's look on your phone only, Hide Bump Club banner removes its ad, and Disable analytics and trackers quiets Amplitude, AppsFlyer, Firebase Analytics and Sentry
+* **Bump:** No forced update keeps the app from locking you out. Clone Bump installs it next to the real app, but the map stays empty in the clone
+* **Chess.com:** the patches are for chess.com 4.10.40 now, in place of 4.10.38
+* **Block Blast:** the patches are for Block Blast 11.2.5 now, in place of 11.2.2
+* **Gboard:** No-Google settings look like Gboard's own pages now and open with a short list: privacy, downloads, GIFs & stickers, keyboard, clipboard, voice typing, translation and backup. No more scrolling through everything
+* **Gboard:** when the keyboard tells you something is missing, like a dictionary or an API key, a Settings button next to it opens the right page
+* **Gboard:** a change that needs a restart shows the restart button by itself
+* **Gboard:** "Share usage statistics" and "Improve for everyone" start turned off, and Gboard doesn't collect anything for them anymore. You find both in Gboard's own privacy settings
+* **Gboard:** clear the clipboard in one tap. Pinned items stay, and Undo brings the rest back. Turn it on under Clipboard
+* **Gboard:** pinned items can come first in the clipboard, above the recent ones. Turn it on under Clipboard, thanks to @yair-654 (#48)
+* **Gboard:** a black background in dark mode, for OLED screens. Turn it on under Keyboard
+* **Gboard:** select text and type a quote, a bracket or * _ ~ and it goes around the text instead of replacing it. Turn it on under Keyboard
+* **Gboard:** the volume keys can move the cursor while you type. In an empty field they still change the volume. Turn it on under Keyboard
+* **Gboard:** more buttons for the toolbar: copy, cut, paste, select all, incognito, and one that turns autocorrect off only in the app you're in. Turn them on under Keyboard
+* **Gboard:** swipe down on the toolbar to close the keyboard. Turn it on under Keyboard
+* **Gboard:** less empty space under the keyboard with gesture navigation, on Android 14 and up. Turn it on under Keyboard
+* **Gboard:** gmail.com and others show above the keys once you type the @ in an email field. Turn it on under Keyboard
+* **Gboard:** rounded top corners for the keyboard, under Keyboard too
+* **Gboard:** emojis that are newer than your phone, like the shaking face, the pink heart or the orca, show up in the apps that can display them, WhatsApp for example. The original Gboard gets them through Google Play services, here they come with the keyboard. A switch under Keyboard shows them in every app
+* **Gboard:** a row of your favorite emojis above the keyboard in every app. Gboard has it only in a few, not in Telegram or Instagram for example. Turn it on under Keyboard
+* **Gboard:** only letters on the keys, without the small numbers and symbols. Touch & hold still types them. Turn it on under Keyboard
+* **Gboard:** the translate panel can detect the language you type in and tells you which one it found. That happens on your phone too
+* **Gboard:** translating with the Firefox models is faster now, and English to Japanese, Korean and Chinese works too. If you already have one of those languages, pick it again in the list to get the missing part
+* **Gboard:** the window of offline voice typing looks like the rest of Gboard
+
+### Bug Fixes
+
+* **Chess.com:** Hide Premium-only content also hides the New Year sale banner on Home
+* **Chess.com:** Limits as toasts also stops the sale window that opens by itself on Home
+* **Gboard:** a Firefox language you just downloaded could be missing from the translate panel, or work in one direction only, until Gboard restarted
+* **Gboard:** with the Firefox models a short text could come out twice, like "Merci ! Merci !"
+* **Gboard:** the translate panel asked you to agree that your text goes to Google. That was wrong, it's translated on your phone, so it doesn't ask anymore
+* **Gboard:** downloading a voice or translation model without the network helper app only failed. Now it offers to install the helper first, and without internet it tells you which site it can't reach
+* **Gboard:** with "Always use incognito mode" on, the microphone was crossed out everywhere. Offline voice typing works in incognito now, since nothing leaves your phone
+* **Gboard:** copied passwords stayed in the clipboard as long as everything else if you keep its history longer. They go after 1 hour again, unless you pin them
+* **Gboard:** on a phone without Google Play services, a notification asked you to install them every time Gboard started
+* **Gboard:** on Android 12 offline voice typing didn't know your keyboard's language and guessed it from what it heard. Now it uses the language you're typing in
+* **Gboard:** when importing models from a folder broke off halfway, because the phone was full for example, half a model stayed and the keyboard crashed every time you translated with it
+* **Gboard:** if you refused the microphone for good, the button that asks for it did nothing. It opens Android's page for it now
+* **Gboard:** "Rate us" and "Help & feedback" in Gboard's settings only led to Google and did nothing here, so they're gone
+* **Gboard:** our settings pages stayed light when the phone went dark while they were open
+* **Gboard:** patching it showed "1 warning" in Morphe Manager, though nothing was wrong
+* **Gboard:** the list of blocked calls was full of the same line. Now each one shows once, with how often it happened
+
+
 # [1.7.0](https://github.com/ImNoammm/Noams-Morphe-Patches/compare/v1.6.3...v1.7.0) (2026-12-25)
 
 ### Features

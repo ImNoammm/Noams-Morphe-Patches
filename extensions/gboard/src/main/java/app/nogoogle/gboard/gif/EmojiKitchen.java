@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import app.nogoogle.gboard.ModMenuActivity;
 import app.nogoogle.gboard.NoGoogleSettings;
 
 /**
@@ -79,8 +80,8 @@ public final class EmojiKitchen {
         Context c = NoGoogleSettings.context();
         int helper = HelperApk.state(c);
         if (helper != HelperApk.READY || HelperApk.outdated(c)) {
-            GifBridge.notice("Emoji Kitchen needs the network helper app: "
-                    + (helper == HelperApk.READY ? "update" : "install") + " it in No-Google settings");
+            GifBridge.notice(helper == HelperApk.READY ? "Emoji Kitchen needs a newer network helper app"
+                    : "Emoji Kitchen needs the network helper app", ModMenuActivity.SECTION_GIF);
             return new GifBridge.Result(503, null);
         }
         String q = String.valueOf(tenor.getQueryParameter("q"));

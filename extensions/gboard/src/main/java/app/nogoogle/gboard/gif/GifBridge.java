@@ -203,10 +203,8 @@ public final class GifBridge {
                 button.setVisibility(View.VISIBLE);
                 // The settings page installs it: Android's confirmation needs a visible activity.
                 button.setOnClickListener(v -> v.getContext().startActivity(
-                        new Intent(v.getContext(), ModMenuActivity.class)
-                                .putExtra(ModMenuActivity.EXTRA_SECTION, ModMenuActivity.SECTION_GIF)
-                                .putExtra(ModMenuActivity.EXTRA_INSTALL_HELPER, install)
-                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+                        ModMenuActivity.intent(v.getContext(), ModMenuActivity.SECTION_GIF)
+                                .putExtra(ModMenuActivity.EXTRA_INSTALL_HELPER, install)));
             }
         } catch (Throwable t) {
             Log.w(TAG, "GIF error card", t);
@@ -367,12 +365,12 @@ public final class GifBridge {
     private static Result tenorApi(Source s, String host, String endpoint, Uri tenor) throws Exception {
         String key = NoGoogleSettings.str(s.keySetting).trim();
         if (key.isEmpty()) {
-            notice(s.label + " API key missing: add it in Gboard settings → No-Google → GIFs");
+            notice(s.label + " needs your API key", ModMenuActivity.SECTION_GIF);
             return new Result(401, null);
         }
         Result r = fetch(providerUrl(endpoint, tenor, host, key));
         if (r.code == 401 || r.code == 403 || r.code == 404 && r.text().contains("API key")) {
-            notice(s.label + " rejected the API key (HTTP " + r.code + ")");
+            notice(s.label + " rejected the API key (HTTP " + r.code + ")", ModMenuActivity.SECTION_GIF);
         } else if (r.code == 429) {
             notice(s.label + " rate limit reached; try again later");
         }
@@ -741,11 +739,16 @@ public final class GifBridge {
 
     /** A note on the keyboard, at most once a minute per message. */
     static void notice(String message) {
+        notice(message, null);
+    }
+
+    /** @param section the page of our settings that fixes it */
+    static void notice(String message, String section) {
         long now = SystemClock.elapsedRealtime();
         Long last = NOTICES.get(message);
         if (last != null && now - last < 60_000) return;
         NOTICES.put(message, now);
-        KeyboardNote.show(message);
+        KeyboardNote.show(message, section);
     }
 
     /** Gboard's HttpResponse for (code, body); added by the patch, found by fingerprint. */

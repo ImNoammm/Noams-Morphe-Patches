@@ -90,15 +90,15 @@ public final class PortedFeatures {
                     SWITCH, true, "enable_device_intelligence"),
             new Feature("inline_suggestions", "Smart Compose",
                     "Gray text that finishes your sentence in English: tap it or swipe on the space bar to take it. "
-                            + "Needs Download dictionaries from Google."
+                            + "Needs Dictionaries under No-Google, Downloads."
                             + (Build.VERSION.SDK_INT >= 34 ? "" : " On your Android version it only shows in a few "
                             + "chat apps, like WhatsApp and Telegram."),
                     SMART_COMPOSE, false, "enable_inline_suggestions_on_client_side", DECODER_SIDE,
                     TEXT_LOOK_APPS, LANGUAGES),
             new Feature("grammar_checker", "Grammar check",
                     "Blue lines under grammar mistakes in English, Spanish, French and Portuguese, once you choose this "
-                            + "Gboard as the spell checker under Corrections & suggestions. Needs Download dictionaries "
-                            + "from Google.",
+                            + "Gboard as the spell checker under Corrections & suggestions. Needs Dictionaries under "
+                            + "No-Google, Downloads.",
                     SWITCH, true, "enable_grammar_checker"),
             new Feature("access_points_menu", "Access Points menu style",
                     "Lets you switch between the new and legacy Access Points menu styles.",

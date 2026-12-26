@@ -52,14 +52,15 @@ public final class Calculator {
     private static void look(InputMethodService ime) {
         EditorInfo field = ime.getCurrentInputEditorInfo();
         InputConnection text = ime.getCurrentInputConnection();
-        if (text == null || field == null || password(field.inputType) || !ime.isInputViewShown()) return;
+        if (text == null || password(field) || !ime.isInputViewShown()) return;
         CharSequence before = text.getTextBeforeCursor(LOOK_BACK, 0);
         if (before == null) return;
         String answer = Sum.answer(before, DecimalFormatSymbols.getInstance().getDecimalSeparator());
         if (answer != null) show(ime, answer);
     }
 
-    private static boolean password(int type) {
+    static boolean password(EditorInfo field) {
+        int type = field == null ? 0 : field.inputType;
         int variation = type & InputType.TYPE_MASK_VARIATION;
         return (type & InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_NUMBER
                 ? variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
@@ -88,12 +89,13 @@ public final class Calculator {
         chip.setMinWidth((int) (96 * dp));
         chip.setPadding((int) (20 * dp), 0, (int) (20 * dp), 0);
         GradientDrawable background = new GradientDrawable();
-        background.setColor(0xF0303134);
+        background.setColor(0xFF303134);
         background.setCornerRadius(20 * dp);
         chip.setBackground(background);
         int height = (int) (40 * dp);
         chip.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
         PopupWindow popup = new PopupWindow(chip, ViewGroup.LayoutParams.WRAP_CONTENT, height);
+        popup.setAnimationStyle(android.R.style.Animation_Dialog);
         chip.setOnClickListener(v -> {
             hide();
             InputConnection text = ime.getCurrentInputConnection();

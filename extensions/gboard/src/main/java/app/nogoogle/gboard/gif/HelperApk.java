@@ -114,7 +114,8 @@ public final class HelperApk {
         receiver = new Status();
         IntentFilter filter = new IntentFilter(STATUS);
         if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        else app.registerReceiver(receiver, filter);
+        else app.registerReceiver(receiver, filter, // the permission AndroidX has for this: only this app has it
+                app.getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", null);
     }
 
     private static final class Status extends BroadcastReceiver {

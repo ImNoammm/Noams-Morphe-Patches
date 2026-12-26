@@ -99,7 +99,7 @@ public final class ServerValues {
             "https://www.gstatic.com/android/keyboard/spell_checker/prod/2026101600/metadata_cpu_2026101600.json",
             "grammar_checker_use_grammar_checker_manager", "true",
             "grammar_checker_min_sentence_length", "3",
-            // Where the newest dictionaries, emoji words and models are, for "Download dictionaries from Google"
+            // Where the newest dictionaries, emoji words and models are, for Dictionaries in No-Google settings → Downloads
             "delight_metadata_uri", "https://www.gstatic.com/android/keyboard/dictionarypack/2026102122/metadata.json",
             "delight_latest_metadata_version", "2026111801",
             "hmm_superpacks_manifest_url",

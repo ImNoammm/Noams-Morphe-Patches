@@ -108,7 +108,7 @@ final class Backup {
         for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
     }
 
-    private static void delete(File f) {
+    static void delete(File f) {
         File[] inside = f.listFiles();
         if (inside != null) for (File i : inside) delete(i);
         //noinspection ResultOfMethodCallIgnored
