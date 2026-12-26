@@ -5,13 +5,18 @@ import android.animation.LayoutTransition;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.graphics.Path;
 import android.inputmethodservice.InputMethodService;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
 import android.media.AudioFormat;
+import android.media.AudioManager;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -19,6 +24,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputConnection;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.ProgressBar;
@@ -30,6 +36,7 @@ import app.nogoogle.gboard.KeyboardNote;
 import app.nogoogle.gboard.Look;
 import app.nogoogle.gboard.NoGoogleSettings;
 import app.nogoogle.gboard.ModMenuActivity;
+import app.nogoogle.gboard.ToolbarSwipe;
 import app.nogoogle.gboard.translate.LocalTranslate;
 
 import java.io.BufferedInputStream;
@@ -97,7 +104,7 @@ public final class VoiceController {
     private PopupWindow popup;
     private TextView status;
     private ProgressBar level;
-    private Button done;
+    private View done;
 
     // Recorded audio. The recorder appends; the worker reads [committed, total).
     private final Object audioLock = new Object();
@@ -129,7 +136,7 @@ public final class VoiceController {
 
     /** Patched into the check that turns the mic key gray, as Gboard does in incognito: not when nothing leaves the phone. */
     public static boolean micOff(boolean incognito) {
-        String engine = NoGoogleSettings.str(NoGoogleSettings.VOICE_ENGINE);
+        String engine = VoiceLanguages.engine(keyboardLanguage());
         return incognito && !"whisper".equals(engine) && !"futo".equals(engine);
     }
 
@@ -138,7 +145,7 @@ public final class VoiceController {
      * @return true when handled here (Gboard's own voice input is skipped).
      */
     public static boolean onLaunchVoice(Object data) {
-        String engine = NoGoogleSettings.str(NoGoogleSettings.VOICE_ENGINE);
+        String engine = VoiceLanguages.engine(keyboardLanguage());
         boolean google = "google".equals(engine);
         boolean futo = "futo".equals(engine);
         if (!google && !futo && !"whisper".equals(engine)) return false;
@@ -165,7 +172,7 @@ public final class VoiceController {
                     .putExtra(ModMenuActivity.EXTRA_REQUEST_MIC, true));
             return;
         }
-        File model = Models.mainModel();
+        File model = VoiceLanguages.model(keyboardLanguage());
         if (model == null) {
             ModMenuActivity.open(ime, ModMenuActivity.SECTION_VOICE);
             return;
@@ -269,7 +276,9 @@ public final class VoiceController {
         AudioRecord rec = null;
         InputStream testInput = null;
         long vad = 0;
+        AudioFocusRequest music = null;
         try {
+            if (NoGoogleSettings.bool(NoGoogleSettings.VOICE_PAUSE_MUSIC)) music = pauseMusic();
             File testWav = debug ? new File(NoGoogleSettings.modelsDir().getParentFile(), "voice-test.wav") : null;
             if (testWav != null && testWav.isFile()) {
                 // Debug: a 16 kHz mono 16-bit WAV played in real time instead of the microphone.
@@ -424,6 +433,7 @@ public final class VoiceController {
                 }
                 rec.release();
             }
+            if (music != null) ime.getSystemService(AudioManager.class).abandonAudioFocusRequest(music);
             if (testInput != null) {
                 try {
                     testInput.close();
@@ -436,6 +446,17 @@ public final class VoiceController {
                 audioLock.notifyAll();
             }
         }
+    }
+
+    /** Apps that play something pause until the request is given back, and then go on. */
+    private AudioFocusRequest pauseMusic() {
+        AudioFocusRequest request = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
+                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                .setOnAudioFocusChangeListener(change -> { }, main)
+                .build();
+        ime.getSystemService(AudioManager.class).requestAudioFocus(request);
+        return request;
     }
 
     private void work() {
@@ -733,10 +754,65 @@ public final class VoiceController {
         return b;
     }
 
+    /** The row above the keys with the suggestions, or null when it isn't there (a floating keyboard, some layouts). */
+    private static View toolbar(View part) {
+        if (ToolbarSwipe.isToolbar(part) && part.isShown() && part.getHeight() > 0) return part;
+        if (!(part instanceof ViewGroup)) return null;
+        ViewGroup group = (ViewGroup) part;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View found = toolbar(group.getChildAt(i));
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    /** One line over the toolbar, so that nothing of the app is covered: cancel, what it's doing, done. */
+    private void showBar(View decor, View toolbar, LinearLayout bar) {
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setPadding(0, 0, 0, 0);
+        Path cross = new Path();
+        cross.moveTo(6, 6);
+        cross.lineTo(18, 18);
+        cross.moveTo(18, 6);
+        cross.lineTo(6, 18);
+        Path tick = new Path();
+        tick.moveTo(5, 12.5f);
+        tick.lineTo(10, 17.5f);
+        tick.lineTo(19, 7);
+        icon(bar, cross, "Cancel", this::cancel);
+        status.setSingleLine(true);
+        status.setEllipsize(TextUtils.TruncateAt.END);
+        status.setMaxWidth(toolbar.getWidth() / 2);
+        bar.addView(status);
+        LinearLayout.LayoutParams rest = new LinearLayout.LayoutParams(0, dp(20), 1);
+        rest.setMarginStart(dp(12));
+        bar.addView(level, rest);
+        done = icon(bar, tick, "Done", this::stop);
+        Fonts.applyLikeKeys(bar);
+        int[] at = new int[2];
+        toolbar.getLocationInWindow(at);
+        popup = new PopupWindow(bar, toolbar.getWidth(), toolbar.getHeight());
+        popup.setClippingEnabled(false);
+        popup.setAnimationStyle(android.R.style.Animation_Toast);
+        popup.showAtLocation(decor, Gravity.TOP | Gravity.LEFT, at[0], at[1]);
+    }
+
+    private View icon(LinearLayout bar, Path lines, String name, Runnable tap) {
+        ImageView icon = new ImageView(ime, null, android.R.attr.borderlessButtonStyle);
+        icon.setImageDrawable(Look.lines(ime, lines));
+        icon.setImageTintList(status.getTextColors());
+        icon.setScaleType(ImageView.ScaleType.CENTER);
+        icon.setContentDescription(name);
+        icon.setOnClickListener(v -> tap.run());
+        bar.addView(icon, new LinearLayout.LayoutParams(dp(56), ViewGroup.LayoutParams.MATCH_PARENT));
+        return icon;
+    }
+
     private void showPanel() {
         try {
             View decor = ime.getWindow().getWindow().getDecorView();
             boolean dark = Look.night(ime);
+            View toolbar = "bar".equals(NoGoogleSettings.str(NoGoogleSettings.VOICE_WINDOW)) ? toolbar(decor) : null;
             boolean sideways = ime.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
             LinearLayout root = new LinearLayout(ime);
             root.setOrientation(sideways ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL); // little room there
@@ -754,6 +830,10 @@ public final class VoiceController {
                     ime.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600));
             level.setProgressTintList(accent);
             level.setIndeterminateTintList(accent);
+            if (toolbar != null) {
+                showBar(decor, toolbar, root);
+                return;
+            }
             LinearLayout state = new LinearLayout(ime);
             state.setOrientation(LinearLayout.VERTICAL);
             state.setPadding(0, 0, sideways ? dp(16) : 0, 0);

@@ -64,6 +64,7 @@ private const val KEYBOARD_EXTRAS = "$EXT/KeyboardExtras;"
 private const val KEYBOARD_NOTE = "$EXT/KeyboardNote;"
 private const val CALCULATOR = "$EXT/Calculator;"
 private const val PINNED_CLIPBOARD = "$EXT/PinnedClipboard;"
+private const val CURRENCIES = "$EXT/Currencies;"
 private const val GIF_EXTENSION_INTERFACE =
     "Lcom/google/android/apps/inputmethod/libs/expression/extension/IGifKeyboardExtension;"
 private const val GIF_SEARCH_KEYBOARD = "Lcom/google/android/apps/inputmethod/libs/search/gif/GifSearchKeyboard;"
@@ -1222,6 +1223,26 @@ val dictionaryDownloadsPatch = bytecodePatch(
         } ?: throw PatchException("stylus writing start: unexpected log call")
         start.addInstructions(failed + 1,
             "invoke-static/range {v$status .. v$status}, $DICTIONARIES->stylusFailed(Ljava/lang/Object;)V")
+
+        // The Smart Compose, Grammar check and emoji search downloads (superpacks) start in JobScheduler jobs that need
+        // a network. GrapheneOS never runs such a job for an app without INTERNET, so the helper was never asked. Without
+        // that condition the job runs, and the downloader itself still waits for a network, or for Wi-Fi.
+        val scheduler = single("download scheduler") { _, m ->
+            "This scheduler does not support running in foreground" in m.strings()
+        }
+        var jobs = 0
+        for (method in mutableClassDefBy(scheduler.definingClass).methods) {
+            val code = method.implementation?.instructions?.toList() ?: continue
+            for (index in code.indices.reversed()) {
+                val call = (code[index] as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (call.definingClass != "Landroid/app/job/JobInfo\$Builder;" || call.name != "setRequiredNetworkType") continue
+                val type = (code[index] as? FiveRegisterInstruction)?.registerD
+                    ?: throw PatchException("download scheduler: unexpected call")
+                method.addInstructionsAtLabel(index, "const/4 v$type, 0x0") // JobInfo.NETWORK_TYPE_NONE
+                jobs++
+            }
+        }
+        if (jobs != 2) throw PatchException("download scheduler: expected 2 jobs, found $jobs")
     }
 }
 
@@ -2206,6 +2227,32 @@ internal val smartComposeEnginePatch = bytecodePatch {
         lookup.addInstructions(0, """
             invoke-static/range {p1 .. p1}, $PORTED->modelLanguage(Ljava/util/Locale;)Ljava/util/Locale;
             move-result-object p1
+        """)
+    }
+}
+
+@Suppress("unused")
+val otherCurrenciesPatch = bytecodePatch(
+    name = "Currencies of your other keyboards",
+    description = "Touch & hold the currency key to also get the currencies of your other installed keyboards, like the " +
+        "shekel while you type English with Hebrew installed. Each one shows once. Turned on in No-Google settings → Keyboard.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+    dependsOn(extensionPatch)
+
+    execute {
+        mutableClassDefBy(CURRENCIES).methods.single { it.name == "patched" }.replaceInstruction(0, "const/4 v0, 0x1")
+
+        val key = "Lcom/google/android/libraries/inputmethod/metadata/SoftKeyDef;"
+        val set = single("key of a key view") { cd, m ->
+            cd.type == "Lcom/google/android/libraries/inputmethod/widgets/SoftKeyView;" &&
+                m.params() == listOf(key, "J") && "SoftKeyView.setSoftKeyDef" in m.strings()
+        }
+        set.addInstructions(0, """
+            invoke-static/range {p0 .. p1}, $CURRENCIES->key(Landroid/view/View;Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object p1
+            check-cast p1, $key
         """)
     }
 }

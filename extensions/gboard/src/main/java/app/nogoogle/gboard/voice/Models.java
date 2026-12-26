@@ -1,5 +1,6 @@
 package app.nogoogle.gboard.voice;
 
+import app.nogoogle.gboard.ModelDownloads;
 import app.nogoogle.gboard.NoGoogleSettings;
 
 import java.io.File;
@@ -44,6 +45,13 @@ public final class Models {
         return d;
     }
 
+    /** The Whisper models that were imported or copied into the folder, not downloaded in the settings. */
+    public static List<File> importedModels() {
+        List<File> imported = whisperModels();
+        for (ModelDownloads.Item item : ModelDownloads.ITEMS) imported.remove(item.target());
+        return imported;
+    }
+
     public static List<File> whisperModels() {
         File[] files = whisperDir().listFiles((dir, name) -> name.endsWith(".bin"));
         List<File> out = new ArrayList<>();
@@ -71,16 +79,26 @@ public final class Models {
         return 0;
     }
 
-    private static File byName(String name) {
+    static File byName(String name) {
         if (name == null || name.isEmpty() || "auto".equals(name) || "none".equals(name)) return null;
         File f = new File(whisperDir(), name);
         return f.isFile() ? f : null;
     }
 
-    /** Most accurate multilingual model (or the user's choice); ACFT wins a tie (much faster). */
+    /** The user's choice, else the automatic one. */
     public static File mainModel() {
         File chosen = byName(NoGoogleSettings.str(NoGoogleSettings.VOICE_MODEL));
-        if (chosen != null) return chosen;
+        return chosen != null ? chosen : automatic();
+    }
+
+    /**
+     * The model from the settings, which knows every language: an imported one can be made for a single language. Without
+     * it the most accurate multilingual one; ACFT wins a tie (much faster).
+     */
+    static File automatic() {
+        for (ModelDownloads.Item item : ModelDownloads.ITEMS) {
+            if (item.id.equals("whisper") && item.installed()) return item.target();
+        }
         File best = null;
         for (File f : whisperModels()) {
             if (isEnglishOnly(f)) continue;
