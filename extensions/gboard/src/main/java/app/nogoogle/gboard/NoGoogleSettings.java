@@ -68,6 +68,7 @@ public final class NoGoogleSettings {
     public static final String HANDWRITING_DOWNLOADS = "handwriting_downloads";
     public static final String THEME_DOWNLOADS = "theme_downloads";
     public static final String VOICE_ENGINE = "voice_engine";          // "whisper" | "google" | "futo" | "stock"
+    public static final String VOICE_MIC = "voice_mic";                // "" for Android's choice | "phone" | "bluetooth"
     public static final String VOICE_MODEL = "voice_model";            // "auto" | file name
     public static final String VOICE_THREADS = "voice_threads";
     public static final String VOICE_AUTO_STOP = "voice_auto_stop";

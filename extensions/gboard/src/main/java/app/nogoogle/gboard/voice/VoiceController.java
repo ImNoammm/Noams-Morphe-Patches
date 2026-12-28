@@ -114,6 +114,9 @@ public final class VoiceController {
     private final StringBuilder context = new StringBuilder();    // text before the cursor + transcript
     private final StringBuilder transcript = new StringBuilder(); // typed when the session ends
 
+    private Microphone mic;
+    private MicrophoneButton micButton; // null when the window couldn't be shown
+
     private VoiceController(InputMethodService ime, File model) {
         this.ime = ime;
         this.language = currentLanguage();
@@ -186,7 +189,9 @@ public final class VoiceController {
         InputConnection ic = ime.getCurrentInputConnection();
         CharSequence before = ic == null ? null : ic.getTextBeforeCursor(200, 0);
         if (before != null) context.append(before);
+        mic = new Microphone(ime, VoiceController::recorder, () -> main.post(this::showMic));
         showPanel();
+        if (done != null) micButton = new MicrophoneButton(mic, done, status.getTextColors());
         recording = true;
         new Thread(this::record, "nogoogle-voice-rec").start();
         new Thread(this::work, "nogoogle-voice").start();
@@ -204,6 +209,7 @@ public final class VoiceController {
     /** After Done: the share of the recording transcribed so far (estimated within a phrase). */
     private void showProgress() {
         if (popup == null || cancelled) return;
+        if (micButton != null) micButton.hide();
         done.setVisibility(View.INVISIBLE); // Cancel stays where it is: a second tap on Done must not hit it
         level.setIndeterminate(!modelReady);
         if (!modelReady) {
@@ -266,7 +272,6 @@ public final class VoiceController {
     }
 
     private void record() {
-        AudioRecord rec = null;
         InputStream testInput = null;
         long vad = 0;
         try {
@@ -277,12 +282,7 @@ public final class VoiceController {
                 if (testInput.skip(44) != 44) throw new IOException("short test wav");
                 Log.i(TAG, "reading " + testWav + " instead of the microphone");
             } else {
-                int min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO,
-                        AudioFormat.ENCODING_PCM_16BIT);
-                rec = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE,
-                        AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT,
-                        Math.max(min, RATE * 2 * 4)); // 4 s of slack while the model loads
-                rec.startRecording();
+                mic.start();
             }
             File vadModel = Models.vadModel();
             if (vadModel != null && NativeEngine.load()) vad = NativeEngine.vadInit(vadModel.getAbsolutePath());
@@ -322,7 +322,7 @@ public final class VoiceController {
                         chunk[i] = 2 * i + 1 < got ? (short) ((raw[2 * i] & 0xff) | (raw[2 * i + 1] << 8)) : 0;
                     }
                 } else {
-                    n = rec.read(chunk, 0, chunkLen);
+                    n = mic.read(chunk);
                     if (n < 0) throw new IOException("code " + n); // Android took it away
                     if (n == 0) continue;
                 }
@@ -407,6 +407,7 @@ public final class VoiceController {
                 }
 
                 if (autoStop) {
+                    if (mic.isConnecting()) started = SystemClock.elapsedRealtime();
                     if (heardEver && silenceMs > AUTO_STOP_MS) break;
                     if (!heardEver && SystemClock.elapsedRealtime() - started > 8000) break;
                 }
@@ -417,12 +418,8 @@ public final class VoiceController {
         } finally {
             if (recording) stop(); // auto-stop / limit reached: show "Transcribing…"
             recording = false;
-            if (rec != null) {
-                try {
-                    rec.stop();
-                } catch (Throwable ignored) {
-                }
-                rec.release();
+            if (testInput == null) {
+                mic.close();
             }
             if (testInput != null) {
                 try {
@@ -688,6 +685,21 @@ public final class VoiceController {
     private String label() {
         String lang = language.isEmpty() ? "auto" : new Locale(language).getDisplayLanguage();
         return "Listening · " + lang;
+    }
+
+    /** The microphone in use has changed, or a headset came or went. */
+    private void showMic() {
+        if (mic.takeFailed()) fail("The Bluetooth microphone didn't turn on, so this is the phone's.");
+        if (micButton == null || finishing || cancelled) return;
+        micButton.update();
+        status.setText(mic.isConnecting() ? "Connecting…" : label());
+    }
+
+    private static AudioRecord recorder(boolean headset) {
+        int min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+        return new AudioRecord(headset ? MediaRecorder.AudioSource.VOICE_COMMUNICATION : MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT,
+                Math.max(min, RATE * 2 * 4)); // 4 s of slack while the model loads
     }
 
     private void setLevel(float rms) {

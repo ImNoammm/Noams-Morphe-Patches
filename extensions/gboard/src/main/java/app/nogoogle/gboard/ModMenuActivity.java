@@ -569,6 +569,8 @@ public class ModMenuActivity extends Activity {
                     + (Models.isAcft(f) ? ", fast short-audio mode" : "") + ")");
         }
         choice("Model", NoGoogleSettings.VOICE_MODEL, names.toArray(new String[0]), labels.toArray(new String[0]));
+        choice("Microphone", NoGoogleSettings.VOICE_MIC, new String[]{"", "phone", "bluetooth"},
+                new String[]{"Automatic (Android chooses)", "The phone's", "Bluetooth, when a headset is connected"});
         choice("CPU threads", NoGoogleSettings.VOICE_THREADS,
                 new String[]{"2", "4", "6", "8"}, new String[]{"2", "4 (big cores)", "6", "8"});
         modelFiles();
