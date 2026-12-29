@@ -743,6 +743,7 @@ public final class VoiceController {
             root.setGravity(Gravity.CENTER_VERTICAL);
             root.setPadding(dp(24), dp(12), dp(24), dp(8));
             root.setBackground(Look.dialog(ime));
+            root.setKeepScreenOn(true); // the keyboard closes when the screen turns off, and what was said is lost
 
             status = new TextView(ime);
             status.setTextColor(ime.getColor(dark ? android.R.color.system_neutral1_50 : android.R.color.system_neutral1_900));
