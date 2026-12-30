@@ -94,6 +94,7 @@ public final class VoiceController {
     private volatile boolean cancelled;
     private volatile boolean finishing;   // Done was tapped: the panel shows progress
     private volatile boolean modelReady;
+    private boolean keyboardClosed;       // main thread: the text goes to LeftoverText
     private PopupWindow popup;
     private TextView status;
     private ProgressBar level;
@@ -175,13 +176,31 @@ public final class VoiceController {
         c.start();
     }
 
-    /** Called when the keyboard hides; stop listening. */
+    /** Called when the keyboard hides; stop listening. What was said is still transcribed, for LeftoverText. */
     public static void onFinishInputView() {
+        LeftoverText.hide();
         VoiceController c = active;
-        if (c != null) c.cancel();
+        if (c == null || c.cancelled) return;
+        c.keyboardClosed = true;
+        c.stop();
+        c.main.post(c::dismissPanel);
+    }
+
+    static boolean isOpen() {
+        return active != null && !active.keyboardClosed;
+    }
+
+    /** The keyboard closed on it, and it isn't done yet. */
+    static boolean transcribingClosed() {
+        return active != null && active.keyboardClosed && !active.cancelled;
+    }
+
+    static void cancelClosed() {
+        if (transcribingClosed()) active.cancel();
     }
 
     private void start() {
+        LeftoverText.hide();
         IDLE.removeCallbacks(UNLOAD);
         InputConnection ic = ime.getCurrentInputConnection();
         CharSequence before = ic == null ? null : ic.getTextBeforeCursor(200, 0);
@@ -263,6 +282,7 @@ public final class VoiceController {
         active = null;
         IDLE.removeCallbacks(UNLOAD);
         IDLE.postDelayed(UNLOAD, UNLOAD_AFTER_MS);
+        LeftoverText.show(ime);
     }
 
     private void record() {
@@ -598,8 +618,11 @@ public final class VoiceController {
 
     private void type(String text) {
         InputConnection ic = ime.getCurrentInputConnection();
-        if (ic == null) return;
-        ic.commitText(withLeadingSpace(ic, text), 1);
+        if (keyboardClosed || ic == null) {
+            LeftoverText.keep(text, spaceless());
+            return;
+        }
+        ic.commitText(spaceless() ? text : withLeadingSpace(ic, text), 1);
     }
 
     /** Languages written without spaces between words. */
@@ -619,8 +642,7 @@ public final class VoiceController {
         }
     }
 
-    private String withLeadingSpace(InputConnection ic, String text) {
-        if (spaceless()) return text;
+    static String withLeadingSpace(InputConnection ic, String text) {
         CharSequence before = ic.getTextBeforeCursor(1, 0);
         if (before != null && before.length() > 0 && !Character.isWhitespace(before.charAt(0))) {
             return " " + text;
