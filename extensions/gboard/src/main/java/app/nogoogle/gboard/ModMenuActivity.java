@@ -68,6 +68,7 @@ import app.nogoogle.gboard.voice.FutoVoice;
 import app.nogoogle.gboard.voice.GoogleVoiceTyping;
 import app.nogoogle.gboard.voice.Models;
 import app.nogoogle.gboard.voice.VoiceController;
+import app.nogoogle.gboard.voice.VoiceLanguages;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -483,6 +484,10 @@ public class ModMenuActivity extends Activity {
                     NoGoogleSettings.EMAIL_ENDINGS);
             toggle("Volume keys move the cursor", "While the keyboard is open. In an empty field they change the volume",
                     NoGoogleSettings.VOLUME_CURSOR);
+            if (Currencies.patched()) {
+                toggleAtStart("Currencies of your other keyboards", "Touch & hold the currency key, like for ₪ while you type "
+                        + "English with Hebrew installed", NoGoogleSettings.OTHER_CURRENCIES);
+            }
             toggleAtStart("More toolbar buttons", "Copy, cut, paste, select all, incognito, and autocorrect off for one app, in "
                     + "the toolbar's menu. Its pencil moves them onto the toolbar", NoGoogleSettings.EDIT_BUTTONS);
             toggle("Swipe down to close the keyboard", "From the toolbar", NoGoogleSettings.SWIPE_CLOSES);
@@ -553,25 +558,52 @@ public class ModMenuActivity extends Activity {
         String engine = NoGoogleSettings.str(NoGoogleSettings.VOICE_ENGINE);
         if (engine.equals("google")) otherApp("Google voice typing", true, GoogleVoiceTyping.available(this));
         if (engine.equals("futo")) otherApp("FUTO Voice Input", FutoVoice.installed(this), FutoVoice.available(this));
-        header("Whisper");
-        if (voiceNeedsModel()) note("Voice typing needs this model.");
-        for (ModelDownloads.Item item : ModelDownloads.ITEMS) if (!item.id.equals("hymt")) modelRow(item);
-        toggle("Stop automatically on silence", "After 4 seconds, instead of waiting for Done",
-                NoGoogleSettings.VOICE_AUTO_STOP);
-        header("Advanced");
         List<String> names = new ArrayList<>();
         List<String> labels = new ArrayList<>();
         names.add("auto");
-        labels.add("Automatic (most accurate installed)");
+        labels.add("Automatic (the downloaded model)");
         for (File f : Models.whisperModels()) {
             names.add(f.getName());
             labels.add(f.getName() + "  (" + ModelDownloads.mb(f.length())
                     + (Models.isAcft(f) ? ", fast short-audio mode" : "") + ")");
         }
+        voiceLanguages(names, labels);
+        header("Whisper");
+        if (voiceNeedsModel()) note("Voice typing needs this model.");
+        for (ModelDownloads.Item item : ModelDownloads.ITEMS) if (!item.id.equals("hymt")) modelRow(item);
+        for (File model : Models.importedModels()) importedRow(model);
+        choice("Window", NoGoogleSettings.VOICE_WINDOW, new String[]{"panel", "bar"},
+                new String[]{"Above the keyboard", "Slim bar over the toolbar"});
+        toggle("Stop automatically on silence", "After 4 seconds, instead of waiting for Done",
+                NoGoogleSettings.VOICE_AUTO_STOP);
+        toggle("Pause music while recording", "It goes on as soon as you're done talking", NoGoogleSettings.VOICE_PAUSE_MUSIC);
+        header("Advanced");
         choice("Model", NoGoogleSettings.VOICE_MODEL, names.toArray(new String[0]), labels.toArray(new String[0]));
         choice("CPU threads", NoGoogleSettings.VOICE_THREADS,
                 new String[]{"2", "4", "6", "8"}, new String[]{"2", "4 (big cores)", "6", "8"});
         modelFiles();
+    }
+
+    /** An engine or a model of its own for each keyboard language. @param models the Whisper models, @param labels their names */
+    private void voiceLanguages(List<String> models, List<String> labels) {
+        Map<String, Locale> languages = VoiceLanguages.installed(this);
+        if (languages.size() < 2) return;
+        List<String> values = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        values.add("");
+        names.add("Same as the main setting");
+        for (int i = 0; i < models.size(); i++) {
+            values.add(VoiceLanguages.WHISPER + models.get(i));
+            names.add("Whisper: " + labels.get(i));
+        }
+        for (int i = 0; i < VOICE_ENGINES.length; i++) {
+            if (!VOICE_ENGINES[i].equals("google") && !VOICE_ENGINES[i].equals("futo")) continue;
+            values.add(VOICE_ENGINES[i]);
+            names.add(VOICE_NAMES[i]);
+        }
+        header("Languages");
+        languages.forEach((code, language) -> choice(language.getDisplayLanguage(), VoiceLanguages.setting(code),
+                values.toArray(new String[0]), names.toArray(new String[0])));
     }
 
     private static boolean voiceNeedsModel() {
@@ -1036,6 +1068,18 @@ public class ModMenuActivity extends Activity {
                     ModelDownloads.delete(item);
                     build();
                 }));
+    }
+
+    private void importedRow(File model) {
+        action(model.getName(), "Imported, " + ModelDownloads.mb(model.length()) + ". Tap to delete",
+                () -> dialog("Delete this model?", 24, d -> d.setMessage(model.getName()
+                                + "\n\nTo use it again, you have to import it again.")
+                        .setNeutralButton("Cancel", null)
+                        .setPositiveButton("Delete", (all, w) -> {
+                            VoiceController.releaseModels();
+                            if (!model.delete()) Toast.makeText(this, "Couldn't delete it", Toast.LENGTH_LONG).show();
+                            build();
+                        })));
     }
 
     /** Firefox Translations languages (to and from English): pick which ones to keep. */

@@ -48,6 +48,7 @@ public final class NoGoogleSettings {
     public static final String EDIT_BUTTONS = "edit_buttons"; // ToolbarButton
     public static final String NO_AUTOCORRECT = "no_autocorrect"; // AppAutocorrect: the apps, with spaces between them
     public static final String EMAIL_ENDINGS = "email_endings";
+    public static final String OTHER_CURRENCIES = "other_currencies"; // Currencies
     public static final String BLACK_THEME = "black_theme";
     public static final String ROUNDED_TOP = "rounded_top";
     public static final String HIDE_SYMBOLS = "hide_symbols";
@@ -71,6 +72,9 @@ public final class NoGoogleSettings {
     public static final String VOICE_MODEL = "voice_model";            // "auto" | file name
     public static final String VOICE_THREADS = "voice_threads";
     public static final String VOICE_AUTO_STOP = "voice_auto_stop";
+    public static final String VOICE_PAUSE_MUSIC = "voice_pause_music";
+    public static final String VOICE_WINDOW = "voice_window";          // "panel" | "bar"
+    public static final String VOICE_LANGUAGE_PREFIX = "voice_for_";   // + language, see voice.VoiceLanguages
     public static final String TRANSLATE_ENGINE = "translate_engine";  // "llm" | "firefox" | "stock"
 
     /** Gboard's own switches that share data with Google ("Share usage statistics", "Improve for everyone"). */
@@ -170,6 +174,8 @@ public final class NoGoogleSettings {
             case HIDE_EMOTICON_TAB:
             case EMOJI_KITCHEN:
             case CLIPBOARD_PINNED_FIRST:
+            case OTHER_CURRENCIES:
+            case VOICE_PAUSE_MUSIC:
                 return false;
             default:
                 return !key.startsWith(GIF_SOURCE_PREFIX);
@@ -184,6 +190,8 @@ public final class NoGoogleSettings {
                 return "auto";
             case VOICE_THREADS:
                 return "4";
+            case VOICE_WINDOW:
+                return "panel";
             case TRANSLATE_ENGINE:
                 return "llm";
             case CLIPBOARD_KEEP:

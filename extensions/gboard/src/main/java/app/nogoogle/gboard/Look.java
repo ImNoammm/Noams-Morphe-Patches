@@ -34,7 +34,7 @@ public final class Look {
     }
 
     /** Lines on the 24 by 24 grid of Android's icons. */
-    static ShapeDrawable lines(Context c, Path path) {
+    public static ShapeDrawable lines(Context c, Path path) {
         ShapeDrawable icon = new ShapeDrawable(new PathShape(path, 24, 24));
         icon.getPaint().setStyle(Paint.Style.STROKE);
         icon.getPaint().setStrokeWidth(2);
