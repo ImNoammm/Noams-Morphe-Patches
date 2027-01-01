@@ -579,6 +579,8 @@ public class ModMenuActivity extends Activity {
         toggle("Pause music while recording", "It goes on as soon as you're done talking", NoGoogleSettings.VOICE_PAUSE_MUSIC);
         header("Advanced");
         choice("Model", NoGoogleSettings.VOICE_MODEL, names.toArray(new String[0]), labels.toArray(new String[0]));
+        choice("Microphone", NoGoogleSettings.VOICE_MIC, new String[]{"", "phone", "bluetooth"},
+                new String[]{"Automatic (Android chooses)", "The phone's", "Bluetooth, when a headset is connected"});
         choice("CPU threads", NoGoogleSettings.VOICE_THREADS,
                 new String[]{"2", "4", "6", "8"}, new String[]{"2", "4 (big cores)", "6", "8"});
         modelFiles();
