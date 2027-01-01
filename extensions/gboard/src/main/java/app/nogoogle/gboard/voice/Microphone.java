@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.function.Function;
 
 /**
- * Records from the phone's microphone or a Bluetooth headset's (No-Google settings → Voice typing → Microphone). A headset
+ * Records from the phone's microphone or a Bluetooth headset's: MicrophoneButton changes it, and it's remembered. A headset
  * needs a moment to turn its microphone on: until then the phone's goes on recording, so no words are lost.
  */
 final class Microphone {

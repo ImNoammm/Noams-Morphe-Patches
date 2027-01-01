@@ -68,13 +68,13 @@ public final class NoGoogleSettings {
     public static final String GRAMMAR_HINT = "grammar_hint"; // still to be shown
     public static final String HANDWRITING_DOWNLOADS = "handwriting_downloads";
     public static final String THEME_DOWNLOADS = "theme_downloads";
-    public static final String VOICE_ENGINE = "voice_engine";          // "whisper" | "google" | "futo" | "stock"
+    public static final String VOICE_ENGINE = "voice_engine";          // "whisper" | "stock" | one from VoiceKeyboards
     public static final String VOICE_MIC = "voice_mic";                // "" for Android's choice | "phone" | "bluetooth"
     public static final String VOICE_MODEL = "voice_model";            // "auto" | file name
     public static final String VOICE_THREADS = "voice_threads";
     public static final String VOICE_AUTO_STOP = "voice_auto_stop";
     public static final String VOICE_PAUSE_MUSIC = "voice_pause_music";
-    public static final String VOICE_WINDOW = "voice_window";          // "panel" | "bar"
+    public static final String VOICE_SLIM = "voice_slim";
     public static final String VOICE_LANGUAGE_PREFIX = "voice_for_";   // + language, see voice.VoiceLanguages
     public static final String TRANSLATE_ENGINE = "translate_engine";  // "llm" | "firefox" | "stock"
 
@@ -177,6 +177,7 @@ public final class NoGoogleSettings {
             case CLIPBOARD_PINNED_FIRST:
             case OTHER_CURRENCIES:
             case VOICE_PAUSE_MUSIC:
+            case VOICE_SLIM:
                 return false;
             default:
                 return !key.startsWith(GIF_SOURCE_PREFIX);
@@ -191,8 +192,6 @@ public final class NoGoogleSettings {
                 return "auto";
             case VOICE_THREADS:
                 return "4";
-            case VOICE_WINDOW:
-                return "panel";
             case TRANSLATE_ENGINE:
                 return "llm";
             case CLIPBOARD_KEEP:

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 import android.inputmethodservice.InputMethodService;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
@@ -138,10 +139,10 @@ public final class VoiceController {
         LocalTranslate.prewarm();
     }
 
-    /** Patched into the check that turns the mic key gray, as Gboard does in incognito: not when nothing leaves the phone. */
+    /** Patched into the check that turns the mic key gray, as Gboard does in incognito: only when Google would listen. */
     public static boolean micOff(boolean incognito) {
         String engine = VoiceLanguages.engine(keyboardLanguage());
-        return incognito && !"whisper".equals(engine) && !"futo".equals(engine);
+        return incognito && (engine.equals("stock") || engine.equals(VoiceKeyboards.GOOGLE));
     }
 
     /**
@@ -150,24 +151,22 @@ public final class VoiceController {
      */
     public static boolean onLaunchVoice(Object data) {
         String engine = VoiceLanguages.engine(keyboardLanguage());
-        boolean google = "google".equals(engine);
-        boolean futo = "futo".equals(engine);
-        if (!google && !futo && !"whisper".equals(engine)) return false;
+        if (engine.equals("stock")) return false;
         // Gboard auto-starts voice input in some fields; never open the mic without a tap.
         if ("auto start voice".equals(data)) return true;
         InputMethodService ime = imeRef.get();
         if (ime == null) return false;
-        // Google voice typing or FUTO Voice Input when its keyboard is turned on in Android's keyboard list, else Whisper.
+        // Another app's voice keyboard when it's turned on in Android's keyboard list, else Whisper.
         new Handler(Looper.getMainLooper()).post(() -> {
-            boolean app = active == null && (google ? GoogleVoiceTyping.open(ime) : futo && FutoVoice.open(ime));
-            if (!app) toggle(ime);
+            if (engine.equals("whisper") || active != null || !VoiceKeyboards.open(ime, engine)) toggle(ime);
         });
         return true;
     }
 
     private static void toggle(InputMethodService ime) {
         if (active != null) {
-            active.stop();
+            if (active.keyboardClosed) LeftoverText.show(ime); // it's still transcribing what was said before
+            else active.stop();
             return;
         }
         if (ime.checkSelfPermission(Manifest.permission.RECORD_AUDIO)
@@ -732,7 +731,7 @@ public final class VoiceController {
 
     /** The microphone in use has changed, or a headset came or went. */
     private void showMic() {
-        if (mic.takeFailed()) fail("The Bluetooth microphone didn't turn on, so this is the phone's.");
+        if (mic.takeFailed()) fail("The Bluetooth microphone didn't turn on. Using the phone's.");
         if (micButton == null || finishing || cancelled) return;
         micButton.update();
         status.setText(mic.isConnecting() ? "Connecting…" : label());
@@ -803,17 +802,13 @@ public final class VoiceController {
     /** One line over the toolbar, so that nothing of the app is covered: cancel, what it's doing, done. */
     private void showBar(View decor, View toolbar, LinearLayout bar) {
         bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setLayoutTransition(new LayoutTransition());
         bar.setPadding(0, 0, 0, 0);
-        Path cross = new Path();
-        cross.moveTo(6, 6);
-        cross.lineTo(18, 18);
-        cross.moveTo(18, 6);
-        cross.lineTo(6, 18);
         Path tick = new Path();
         tick.moveTo(5, 12.5f);
         tick.lineTo(10, 17.5f);
         tick.lineTo(19, 7);
-        icon(bar, cross, "Cancel", this::cancel);
+        icon(bar, Look.cross(ime), "Cancel", this::cancel);
         status.setSingleLine(true);
         status.setEllipsize(TextUtils.TruncateAt.END);
         status.setMaxWidth(toolbar.getWidth() / 2);
@@ -821,7 +816,7 @@ public final class VoiceController {
         LinearLayout.LayoutParams rest = new LinearLayout.LayoutParams(0, dp(20), 1);
         rest.setMarginStart(dp(12));
         bar.addView(level, rest);
-        done = icon(bar, tick, "Done", this::stop);
+        done = icon(bar, Look.lines(ime, tick), "Done", this::stop);
         Fonts.applyLikeKeys(bar);
         int[] at = new int[2];
         toolbar.getLocationInWindow(at);
@@ -831,10 +826,11 @@ public final class VoiceController {
         popup.showAtLocation(decor, Gravity.TOP | Gravity.LEFT, at[0], at[1]);
     }
 
-    private View icon(LinearLayout bar, Path lines, String name, Runnable tap) {
+    private View icon(LinearLayout bar, Drawable lines, String name, Runnable tap) {
         ImageView icon = new ImageView(ime, null, android.R.attr.borderlessButtonStyle);
-        icon.setImageDrawable(Look.lines(ime, lines));
+        icon.setImageDrawable(lines);
         icon.setImageTintList(status.getTextColors());
+        icon.setBackground(Look.press(ime, status.getCurrentTextColor()));
         icon.setScaleType(ImageView.ScaleType.CENTER);
         icon.setContentDescription(name);
         icon.setOnClickListener(v -> tap.run());
@@ -846,14 +842,14 @@ public final class VoiceController {
         try {
             View decor = ime.getWindow().getWindow().getDecorView();
             boolean dark = Look.night(ime);
-            View toolbar = "bar".equals(NoGoogleSettings.str(NoGoogleSettings.VOICE_WINDOW)) ? toolbar(decor) : null;
+            View toolbar = NoGoogleSettings.bool(NoGoogleSettings.VOICE_SLIM) ? toolbar(decor) : null;
             boolean sideways = ime.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
             LinearLayout root = new LinearLayout(ime);
             root.setOrientation(sideways ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL); // little room there
             root.setGravity(Gravity.CENTER_VERTICAL);
             root.setPadding(dp(24), dp(12), dp(24), dp(8));
             root.setBackground(Look.dialog(ime));
-            root.setKeepScreenOn(true); // the keyboard closes when the screen turns off, and what was said is lost
+            root.setKeepScreenOn(true); // the keyboard closes when the screen turns off
 
             status = new TextView(ime);
             status.setTextColor(ime.getColor(dark ? android.R.color.system_neutral1_50 : android.R.color.system_neutral1_900));

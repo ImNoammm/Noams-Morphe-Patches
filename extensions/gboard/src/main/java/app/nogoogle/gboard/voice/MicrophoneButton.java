@@ -22,6 +22,7 @@ final class MicrophoneButton {
         Context c = done.getContext();
         view = new ImageView(c, null, android.R.attr.borderlessButtonStyle);
         view.setImageTintList(color);
+        view.setBackground(Look.press(c, color.getDefaultColor()));
         view.setScaleType(ImageView.ScaleType.CENTER);
         view.setOnClickListener(v -> mic.toggle());
         view.setVisibility(View.GONE);

@@ -1,10 +1,6 @@
 package app.nogoogle.gboard.voice;
 
-import android.content.Context;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
-
+import app.nogoogle.gboard.KeyboardExtras;
 import app.nogoogle.gboard.NoGoogleSettings;
 
 import java.io.File;
@@ -13,7 +9,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * An engine or a Whisper model of its own for each keyboard language (No-Google settings → Voice typing → Languages).
+ * An engine or a Whisper model of its own for each keyboard language (No-Google settings → Voice typing → Engine per language).
  * A language's setting is empty for the main one, or an engine, for Whisper with the model after it.
  */
 public final class VoiceLanguages {
@@ -23,17 +19,11 @@ public final class VoiceLanguages {
     }
 
     /** The languages of the installed keyboards, by their code: English (US) and English (UK) are one. */
-    public static Map<String, Locale> installed(Context c) {
+    public static Map<String, Locale> installed() {
         Map<String, Locale> found = new LinkedHashMap<>();
-        InputMethodManager imm = c.getSystemService(InputMethodManager.class);
-        for (InputMethodInfo keyboard : imm.getEnabledInputMethodList()) {
-            if (!keyboard.getPackageName().equals(c.getPackageName())) continue;
-            for (InputMethodSubtype s : imm.getEnabledInputMethodSubtypeList(keyboard, true)) {
-                if (!"keyboard".equals(s.getMode())) continue;
-                String tag = s.getLanguageTag();
-                String code = code(Locale.forLanguageTag(tag.isEmpty() ? s.getLocale().replace('_', '-') : tag));
-                if (!code.isEmpty()) found.putIfAbsent(code, new Locale(code));
-            }
+        for (String tag : KeyboardExtras.languages()) {
+            String code = code(Locale.forLanguageTag(tag));
+            if (!code.isEmpty()) found.putIfAbsent(code, new Locale(code));
         }
         return found;
     }
@@ -53,7 +43,7 @@ public final class VoiceLanguages {
         }
     }
 
-    /** "whisper" | "google" | "futo" | "stock" */
+    /** One of the values of NoGoogleSettings.VOICE_ENGINE. */
     static String engine(Locale language) {
         String own = own(language);
         if (own.isEmpty()) return NoGoogleSettings.str(NoGoogleSettings.VOICE_ENGINE);

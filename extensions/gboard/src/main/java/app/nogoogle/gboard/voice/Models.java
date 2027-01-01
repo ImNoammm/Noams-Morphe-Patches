@@ -70,6 +70,9 @@ public final class Models {
     }
 
     private static int rank(File f) {
+        // An imported one that a language has to itself can be made for that language only: the last resort for the others.
+        if (NoGoogleSettings.prefs().getAll().containsValue(VoiceLanguages.WHISPER + f.getName())
+                && importedModels().contains(f)) return -1;
         String n = f.getName().toLowerCase(Locale.ROOT);
         if (n.contains("large")) return 5;
         if (n.contains("medium")) return 4;
@@ -91,14 +94,8 @@ public final class Models {
         return chosen != null ? chosen : automatic();
     }
 
-    /**
-     * The model from the settings, which knows every language: an imported one can be made for a single language. Without
-     * it the most accurate multilingual one; ACFT wins a tie (much faster).
-     */
+    /** The most accurate multilingual one; ACFT wins a tie (much faster). */
     static File automatic() {
-        for (ModelDownloads.Item item : ModelDownloads.ITEMS) {
-            if (item.id.equals("whisper") && item.installed()) return item.target();
-        }
         File best = null;
         for (File f : whisperModels()) {
             if (isEnglishOnly(f)) continue;

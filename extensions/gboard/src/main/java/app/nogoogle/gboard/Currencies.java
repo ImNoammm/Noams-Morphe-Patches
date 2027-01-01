@@ -1,11 +1,6 @@
 package app.nogoogle.gboard;
 
-import android.content.Context;
 import android.util.Log;
-import android.view.View;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -64,11 +59,10 @@ public final class Currencies {
             "\uFDFC", "ar-SA|ar-OM|ar-YE|az-IR|bqi-IR|fa|fay-IR|gdq-YE|glk-IR|hac-IR|kmz-Arab|kmz-Latn|ku-IR|lki-IR|lrc-IR|lrl-IR|luz-IR|mzn-IR|qxq-IR|sdh-IR|tks-IR|tly-IR", // ﷼
             DOLLAR, "de-CH|fr-002|fr-CA|ab-GE|uum-GE|bal-PK|bcc-PK|bft-PK|bgn-PK|bgp-Arab|bgq-PK|gjk-PK|gju-PK|gwc-PK|hnd-PK|hno-PK|khw|kvx-PK|mki-PK|mve-PK|mvy-PK|phr-PK|plk-PK|scl-PK|skr|trw|ur-PK|wne-PK|be-BY|ji|ru-BY|ru-KG|ff-Adlm|ff-Latn",
     };
-    private static final long LANGUAGES_MS = 1000;
 
     private static Map<String, String> byLanguage;
+    private static List<String> languages = new ArrayList<>();
     private static List<String> installed = new ArrayList<>();
-    private static long installedAt;
     private static boolean failed;
     /** What a key was replaced with: Gboard compares keys by identity, so the same key gets the same answer. */
     private static final Map<Object, Object[]> DONE = new WeakHashMap<>(); // key -> {currencies, new key}
@@ -82,14 +76,14 @@ public final class Currencies {
     }
 
     /** Patched in where a key's view gets its key. */
-    public static Object key(View view, Object key) {
+    public static Object key(Object key) {
         if (key == null || failed || !NoGoogleSettings.bool(NoGoogleSettings.OTHER_CURRENCIES)) return key;
         try {
             Object[] actions = find(key, "PRESS", "LONG_PRESS");
             if (actions == null) return key;
             String own = text(actions[0]);
             if (!currency(own)) return key;
-            List<String> wanted = installed(view.getContext());
+            List<String> wanted = installed();
             synchronized (DONE) {
                 Object[] done = DONE.get(key);
                 if (done != null && wanted.equals(done[0])) return done[1] == null ? key : done[1];
@@ -150,22 +144,12 @@ public final class Currencies {
 
     // Languages
 
-    private static synchronized List<String> installed(Context context) {
-        long now = System.currentTimeMillis();
-        if (now - installedAt < LANGUAGES_MS && now >= installedAt) return installed;
-        List<String> tags = new ArrayList<>();
-        InputMethodManager manager = context.getSystemService(InputMethodManager.class);
-        for (InputMethodInfo keyboard : manager.getEnabledInputMethodList()) {
-            if (!keyboard.getPackageName().equals(context.getPackageName())) continue;
-            for (InputMethodSubtype s : manager.getEnabledInputMethodSubtypeList(keyboard, true)) {
-                if (!"keyboard".equals(s.getMode())) continue;
-                String tag = s.getLanguageTag();
-                tags.add(tag.isEmpty() ? s.getLocale().replace('_', '-') : tag);
-            }
+    private static synchronized List<String> installed() {
+        List<String> now = KeyboardExtras.languages();
+        if (!now.equals(languages)) {
+            languages = now;
+            installed = currencies(now);
         }
-        List<String> found = currencies(tags);
-        installedAt = now;
-        if (!found.equals(installed)) installed = found;
         return installed;
     }
 

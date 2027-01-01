@@ -43,6 +43,15 @@ public final class Look {
         return icon;
     }
 
+    public static ShapeDrawable cross(Context c) {
+        Path cross = new Path();
+        cross.moveTo(6, 6);
+        cross.lineTo(18, 18);
+        cross.moveTo(18, 6);
+        cross.lineTo(6, 18);
+        return lines(c, cross);
+    }
+
     /** A dialog's background. In dark mode a gray of the phone's colors that has no name. */
     public static GradientDrawable dialog(Context c) {
         return rounded(c, night(c) ? c.getColorStateList(android.R.color.system_neutral1_600).withLStar(17).getDefaultColor()
@@ -62,5 +71,12 @@ public final class Look {
         b.setPadding(dp(c, 24), 0, dp(c, 24), 0);
         b.setTextColor(text);
         b.setAllCaps(false);
+    }
+
+    /** What a press on a button that is only an icon shows: a light circle. In a keyboard, Android's borderless style draws a dark box. */
+    public static RippleDrawable press(Context c, int color) {
+        RippleDrawable circle = new RippleDrawable(ColorStateList.valueOf(color & 0x1FFFFFFF), null, null);
+        circle.setRadius(dp(c, 20));
+        return circle;
     }
 }

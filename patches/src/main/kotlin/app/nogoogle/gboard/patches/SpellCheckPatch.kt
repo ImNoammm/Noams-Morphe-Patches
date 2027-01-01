@@ -12,8 +12,8 @@ private val SPELL_CHECK_LANGUAGES = (
     "ce cgg ch cho chr chw cja cjk cjm cld cnh co cop cps crh crs csb ctg cu cv cyo dag dar dcc dga dhd din diq " +
     "dje dng dnj doi drs dsb dtp dty dv dyu dzg ee efi egl eo ewo ext fan fat fay ff fj fo fon fub fuc fuh fur " +
     "fuv fy gag gax gay gbm gbo gcf gcr gd gdq gdx gez gil gjk gju glk gmv gn gno gog gor gpe gqr grt gsw guc gur " +
-    "gux guz gv gvl gwc gyn hac hae hak haq haw hay haz hdy hea heh hif hil hlb hmn hnd hne hni hno ho hoj hrx " +
-    "hsb ht hvn hwc ia iba ibb igb igl ii ijc ilo inh iso itv ium jam jax jbo kaa kac kam kao kbd kbp kbr kde kek " +
+    "gux guz gv gvl gwc gyn hac hae hak haq haw hay haz hdy he hea heh hif hil hlb hmn hnd hne hni hno ho hoj hrx " +
+    "hsb ht hvn hwc ia iba ibb id igb igl ii ijc ilo inh iso itv ium jam jax jbo ji kaa kac kam kao kbd kbp kbr kde kek " +
     "kfq kfr kfy kg kge kha khg khw ki kiu kj kjg kjp kl kmb kmz kne kng knn ko koi kok koo kr krc kri krj krl " +
     "kru ks ksh ksw ktb ktu ku kum kv kvx kw kxm kxu la lad laj las lb lbe led lep lew lez lg lgg lhu li lif lij " +
     "liv ljp lki lkt lld lmn lmo ln lon lrc lrl ltg lu lua luo lus luz mad mag mai mak mas max mcn mde mdf mdh " +
@@ -28,9 +28,6 @@ private val SPELL_CHECK_LANGUAGES = (
     "xog xon xsr yaf yao ydd yi ymm yua za zea zne zyb zyj"
 ).split(' ')
 
-/** ISO 639 codes that Android changed in version 15: new to old. */
-private val RENAMED_LANGUAGES = mapOf("he" to "iw", "id" to "in", "yi" to "ji")
-
 @Suppress("unused")
 val spellCheckLanguagesPatch = resourcePatch(
     name = "Spell check in all languages",
@@ -41,27 +38,15 @@ val spellCheckLanguagesPatch = resourcePatch(
     compatibleWith(COMPATIBILITY_GBOARD)
 
     execute {
-        // Android only opens a spell checker for the languages in its list, and compares the codes as text: apps for
-        // Android 15 and later say "he" where Gboard's list says "iw". Before that it's the other way around, so there
-        // are two lists. Which dictionary checks the text is up to the keyboard in use, as before.
-        val list = "res/xml/spell_checker.xml"
-        val newList = "res/xml-v35/spell_checker.xml"
-        get(newList).apply { parentFile.mkdirs() }.writeText(get(list).readText())
-
-        fun edit(path: String, code: (String) -> String) = document(path).use { doc ->
+        // Android only opens a spell checker for the languages in its list and compares the codes as text. Apps built for
+        // Android 15 and later say "he", "id" and "yi" there, the others "iw", "in" and "ji", so the list has both. Which
+        // dictionary checks the text is up to the keyboard in use, as before.
+        document("res/xml/spell_checker.xml").use { doc ->
             val nodes = doc.getElementsByTagName("subtype")
             val present = (0 until nodes.length).map { nodes.item(it) as Element }
-            if (present.size < 50) throw PatchException("spell checker: languages not found")
-            val seen = HashSet<String>()
-            for (subtype in present) {
-                val locale = subtype.getAttributeNS(ANDROID_NS, "subtypeLocale").ifEmpty { subtype.getAttribute("android:subtypeLocale") }
-                if (locale.isEmpty()) throw PatchException("spell checker: language without a code")
-                val current = code(locale)
-                if (current != locale) subtype.setAttributeNS(ANDROID_NS, "android:subtypeLocale", current)
-                seen += current
-            }
-            for (language in SPELL_CHECK_LANGUAGES.map(code)) {
-                if (!seen.add(language)) continue
+            val listed = present.map { it.getAttributeNS(ANDROID_NS, "subtypeLocale").ifEmpty { it.getAttribute("android:subtypeLocale") } }
+            if ("en" !in listed) throw PatchException("spell checker: languages not found")
+            for (language in SPELL_CHECK_LANGUAGES - listed.toSet()) {
                 val subtype = present.first().cloneNode(true) as Element
                 subtype.setAttributeNS(ANDROID_NS, "android:subtypeLocale", language)
                 // Without it Android reads "tl" as "fil".
@@ -69,9 +54,5 @@ val spellCheckLanguagesPatch = resourcePatch(
                 doc.documentElement.appendChild(subtype)
             }
         }
-        val old = RENAMED_LANGUAGES
-        val new = old.entries.associate { (new, old) -> old to new }
-        edit(list) { old[it] ?: it }
-        edit(newList) { new[it] ?: it }
     }
 }
