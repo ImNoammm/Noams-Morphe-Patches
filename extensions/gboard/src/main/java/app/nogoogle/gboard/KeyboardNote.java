@@ -15,6 +15,8 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
+import app.nogoogle.gboard.voice.LeftoverText;
+
 import java.lang.ref.WeakReference;
 
 /**
@@ -36,6 +38,7 @@ public final class KeyboardNote {
     public static void keyboardShown(InputMethodService ime) {
         keyboard = new WeakReference<>(ime);
         Calculator.hide(); // an answer from the text field before
+        LeftoverText.keyboardShown(ime);
         if (waiting != null) main().postDelayed(KeyboardNote::showWaiting, 500); // once it is on screen
     }
 
